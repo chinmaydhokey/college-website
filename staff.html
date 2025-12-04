@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Computer Engineering | Government College of Engineering & Research, Avasari Khurd</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #1e4359;
+            --accent-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+
+        /* Visitor Counter Styles */
+.visitor-counter {
+  transition: all 0.3s ease;
+}
+
+.visitor-counter:hover {
+  transform: scale(1.05);
+}
+
+#visitorCount {
+  font-family: 'Roboto Mono', monospace;
+  color: var(--primary-color);
+}
+
+        body {
+            font-family: "Roboto", sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+        }
+
+        .top-bar {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .college-name {
+            text-align: center;
+        }
+
+        .college-name h2 {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .college-name p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .navbar {
+            background-color: var(--secondary-color) !important;
+            padding: 0;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            padding: 1rem 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            padding: 0.6rem 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            padding-left: 1.5rem;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .news-ticker {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .principal-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .principal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-links {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .quick-links ul {
+            padding-left: 20px;
+        }
+
+        .quick-links li {
+            margin-bottom: 10px;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .quick-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            line-height: 36px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .goToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .goToTop:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Staff Page Specific Styles */
+        .staff-hero {
+            background: linear-gradient(rgba(30, 67, 89, 0.8), rgba(30, 67, 89, 0.9)), url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .staff-sidebar {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .staff-sidebar .sidebar-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .staff-sidebar .nav-link {
+            color: #333;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .staff-sidebar .nav-link:hover, .staff-sidebar .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            padding-left: 30px;
+        }
+
+        .staff-sidebar .nav-link:last-child {
+            border-bottom: none;
+        }
+
+        .staff-content {
+            padding: 30px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .staff-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .staff-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .staff-details {
+            padding: 20px;
+        }
+
+        .staff-qualification {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .staff-specialization {
+            background-color: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin: 5px 5px 5px 0;
+        }
+
+        .staff-contact {
+            margin-top: 15px;
+            border-top: 1px solid #e9ecef;
+            padding-top: 15px;
+        }
+
+        .staff-contact a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .staff-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .staff-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .staff-table th, .staff-table td {
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+
+        .staff-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .staff-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .filter-buttons {
+            margin-bottom: 30px;
+        }
+
+        .filter-buttons .btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .college-name {
+                margin: 15px 0;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .staff-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        .college-container {
+  display: flex;
+  flex-direction: column; /* default (mobile/small screens) → stack vertically */
+  gap: 0.5rem;
+}
+
+/* For laptop and larger screens */
+@media (max-width: 992px) {
+  .college-container {
+    flex-direction: row; /* show side by side */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+}
+
+.college-name {
+  text-align: center;
+}
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span>Click to change the language</span>
+                    <div id="google_translate_element"></div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="font-size-changer">
+                        <span>Font Size: </span>
+                        <a id="decfont" class="btn btn-sm btn-outline-light"><i class="fas fa-font"></i> -</a>
+                        <a id="incfont" class="btn btn-sm btn-outline-light"><i class="fas fa-font"></i> +</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="colg-logo">
+                    <img src="https://gcoeara.ac.in/images/govt-college-logo.png" alt="College Logo" class="img-fluid" width="130">
+                </div>
+
+                <div class="college-container">
+            <div class="college-name">
+              <h2>शासकीय अभियांत्रिकी व संशोधन महाविद्यालय</h2>
+              <p>आवसरी खुर्द, तालुका - अंबेगाव, जिल्हा - पुणे, ४१२४०५</p>
+            </div>
+            <div class="college-name">
+              <h2>Government College of Engineering & Research</h2>
+              <p>Avasari Khurd, Taluka - Ambegaon, District - Pune, 412405</p>
+            </div>
+          </div>
+
+                <div class="govt-logo">
+                    <img src="https://gcoeara.ac.in/images/govt-logo.png" alt="Government Logo" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="bg-light py-2 border-bottom">
+        <div class="container">
+            <marquee>
+                <h6 class="mb-0 text-danger fw-bold">
+                    DTE CODE - 6004, PUNE University CODE - CEGP014980, Pune University Exam. Center No. : 4078, Automobile Engg. & Mechanical Engg. Programmes are accredited by NBA upto 2027-28, Institute is Accredited by NAAC with 'B' Grade upto 2029-30
+                </h6>
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <!-- Toggler for mobile view -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar items -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.php">Home</a>
+                    </li>
+
+                    <!-- About Us -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">About Us</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/about-us.php">About the Institute</a></li>
+                            <li><a class="dropdown-item" href="/vision.php">Mission, Vision, Goals & Core Values</a></li>
+                            <li><a class="dropdown-item" href="/rti.php">Right To Information Act</a></li>
+                            <li><a class="dropdown-item" href="/contact.php">Contact Us</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Departments -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Departments</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/civil-engineering-about-us.php">Civil Engineering</a></li>
+                            <li><a class="dropdown-item" href="/mechanical-department-about-us.php">Mechanical Engineering</a></li>
+                            <li><a class="dropdown-item active" href="/computer-engineering-about-us.php">Computer Engineering</a></li>
+                            <li><a class="dropdown-item" href="/electronics-telecommunication-about-us.php">Electronics & Telecommunication</a></li>
+                            <li><a class="dropdown-item" href="/automobile-engineering-about-us.php">Automobile Engineering</a></li>
+                            <li><a class="dropdown-item" href="/Instrumentation-control-about-us.php">Instrumentation & Control</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/applied-science-about-us.php">Applied Sciences</a></li>
+                            <li><a class="dropdown-item" href="/exam-center.php">Examination Section</a></li>
+                            <li><a class="dropdown-item" href="/office.php">Office</a></li>
+                            <li><a class="dropdown-item" href="/workshop.php">Workshop</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Facilities -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Facilities</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/boys-hostel.php">Boys Hostel</a></li>
+                            <li><a class="dropdown-item" href="/girls-hostel.php">Girls Hostel</a></li>
+                            <li><a class="dropdown-item" href="/gymkhana.php">Gymkhana</a></li>
+                            <li><a class="dropdown-item" href="/library.php">Library</a></li>
+                            <li><a class="dropdown-item" href="/edsuc.php">EDSUC</a></li>
+                            <li><a class="dropdown-item" href="/marathi-language-officer.php">Marathi Language Officer</a></li>
+                            <li><a class="dropdown-item" href="/educational-verification.php">Educational Verification</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Admissions -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Admissions</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/first-year-admissions.php">First Year</a></li>
+                            <li><a class="dropdown-item" href="/direct-second-year-admissions.php">Direct Second Year</a></li>
+                            <li><a class="dropdown-item" href="/fee-structure.php">Fee Structure</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Notices -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Notices</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/office-notices.php">Office Notices</a></li>
+                            <li><a class="dropdown-item" href="/academic-calendar.php">Academic Calendar</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Placement Cell -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Placement Cell</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/tpo-message.php">TPO's Message</a></li>
+                            <li><a class="dropdown-item" href="/placement-activities.php">Activities</a></li>
+                            <li><a class="dropdown-item" href="/placement-collaborations.php">Collaborations</a></li>
+                            <li><a class="dropdown-item" href="/placement-events.php">Events</a></li>
+                            <li><a class="dropdown-item" href="/placement-instructions.php">Common Instructions</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Governance -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Governance</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/committees.php">Committees</a></li>
+                            <li><a class="dropdown-item" href="/govt-resolutions.php">Govt Resolutions</a></li>
+                            <li><a class="dropdown-item" href="/tenders.php">Tenders</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- NAAC -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">NAAC</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/naac-iiqa.php">IIQA</a></li>
+                            <li><a class="dropdown-item" href="/naac-ssr.php">SSR Report</a></li>
+                            <li><a class="dropdown-item" href="/naac-peer-report.php">Peer Team Report</a></li>
+                            <li><a class="dropdown-item" href="/naac-results.php">Graphical Results</a></li>
+                            <li><a class="dropdown-item" href="/naac-grade-sheet.php">Grade Sheet</a></li>
+                            <li><a class="dropdown-item" href="/naac-metrics.php">Metric-wise Score</a></li>
+                            <li><a class="dropdown-item" href="/naac-post-sanction.php">Post Sanction GR</a></li>
+                            <li><a class="dropdown-item" href="/naac-extended-profile.php">Extended Profile</a></li>
+                            <li><a class="dropdown-item" href="/naac-qif.php">Quality Indicator Framework</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Reports</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/aicte-approvals.php">AICTE Approvals</a></li>
+                            <li><a class="dropdown-item" href="/audit-reports.php">Audit Reports</a></li>
+                            <li><a class="dropdown-item" href="/nba-chairperson-report.php">NBA Chairperson Report</a></li>
+                            <li><a class="dropdown-item" href="/nirf-reports.php">NIRF Reports</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Students Corner -->
+                     <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Students Corner</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/aicte-approvals.php">Hackathon Club</a></li>
+                            <li><a class="dropdown-item" href="/audit-reports.php">ERC</a></li>
+                            <li><a class="dropdown-item" href="/nba-chairperson-report.php">NSS</a></li>
+                            <li><a class="dropdown-item" href="/nirf-reports.php">Cultural Club</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Staff Hero Section -->
+    <section class="staff-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Computer Engineering Department Staff</h1>
+            <p class="lead">Meet our dedicated faculty members and staff</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="staff-sidebar sticky-top" style="top: 100px;">
+                        <div class="sidebar-header">
+                            <h5 class="mb-0">Staff Categories</h5>
+                        </div>
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="#teaching"><i class="fas fa-chalkboard-teacher me-2"></i>Teaching Staff</a>
+                            <a class="nav-link" href="#non-teaching"><i class="fas fa-user-tie me-2"></i>Non-Teaching Staff</a>
+                            <a class="nav-link" href="#lab-assistants"><i class="fas fa-flask me-2"></i>Lab Assistants</a>
+                            <a class="nav-link" href="#staff-directory"><i class="fas fa-address-book me-2"></i>Staff Directory</a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="col-lg-9">
+                    <div class="staff-content">
+                        <!-- Teaching Staff Section -->
+                        <section id="teaching" class="mb-5">
+                            <h2 class="section-title">Teaching Staff</h2>
+                            
+                            <div class="filter-buttons">
+                                <button class="btn btn-outline-primary active" data-filter="all">All</button>
+                                <button class="btn btn-outline-primary" data-filter="professor">Professors</button>
+                                <button class="btn btn-outline-primary" data-filter="associate">Associate Professors</button>
+                                <button class="btn btn-outline-primary" data-filter="assistant">Assistant Professors</button>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- HOD -->
+                                 <a href="/profile.html" style="text-decoration: none; color: inherit;">
+                                     <div class="col-md-6 col-lg-4 mb-4" data-category="professor">
+                                         <div class="card staff-card" >
+                                             <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Dr. Rajesh Sharma">
+                                             <div class="staff-details">
+                                                 <h5 class="card-title">Dr. Rajesh Sharma</h5>
+                                                 <p class="staff-qualification">PhD in Computer Science</p>
+                                                 <p class="card-text">Head of Department</p>
+                                                 <div>
+                                                     <span class="staff-specialization">Artificial Intelligence</span>
+                                                     <span class="staff-specialization">Machine Learning</span>
+                                                    </div>
+                                                    <div class="staff-contact">
+                                                        <p><i class="fas fa-envelope me-2"></i> <a href="mailto:rajesh.sharma@gcoeara.ac.in">rajesh.sharma@gcoeara.ac.in</a></p>
+                                                        <p><i class="fas fa-phone me-2"></i> +91-9876543210</p>
+                                                        <p><i class="fas fa-clock me-2"></i> 15 years experience</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                </div>
+                                
+                                <!-- Professor -->
+                                <div class="col-md-6 col-lg-4 mb-4" data-category="professor">
+                                    <div class="card staff-card">
+                                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Prof. Sunita Patil">
+                                        <div class="staff-details">
+                                            <h5 class="card-title">Prof. Sunita Patil</h5>
+                                            <p class="staff-qualification">M.Tech (Computer Engineering)</p>
+                                            <p class="card-text">Professor</p>
+                                            <div>
+                                                <span class="staff-specialization">Database Systems</span>
+                                                <span class="staff-specialization">Data Mining</span>
+                                            </div>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:sunita.patil@gcoeara.ac.in">sunita.patil@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543211</p>
+                                                <p><i class="fas fa-clock me-2"></i> 12 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Associate Professor -->
+                                <div class="col-md-6 col-lg-4 mb-4" data-category="associate">
+                                    <div class="card staff-card">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Prof. Amit Kumar">
+                                        <div class="staff-details">
+                                            <h5 class="card-title">Prof. Amit Kumar</h5>
+                                            <p class="staff-qualification">M.Tech (Software Engineering)</p>
+                                            <p class="card-text">Associate Professor</p>
+                                            <div>
+                                                <span class="staff-specialization">Software Engineering</span>
+                                                <span class="staff-specialization">Web Technologies</span>
+                                            </div>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:amit.kumar@gcoeara.ac.in">amit.kumar@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543212</p>
+                                                <p><i class="fas fa-clock me-2"></i> 10 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Assistant Professor -->
+                                <div class="col-md-6 col-lg-4 mb-4" data-category="assistant">
+                                    <div class="card staff-card">
+                                        <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671d66?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Prof. Priya Deshmukh">
+                                        <div class="staff-details">
+                                            <h5 class="card-title">Prof. Priya Deshmukh</h5>
+                                            <p class="staff-qualification">M.Tech (Computer Science)</p>
+                                            <p class="card-text">Assistant Professor</p>
+                                            <div>
+                                                <span class="staff-specialization">Computer Networks</span>
+                                                <span class="staff-specialization">Cyber Security</span>
+                                            </div>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:priya.deshmukh@gcoeara.ac.in">priya.deshmukh@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543213</p>
+                                                <p><i class="fas fa-clock me-2"></i> 8 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Assistant Professor -->
+                                <div class="col-md-6 col-lg-4 mb-4" data-category="assistant">
+                                    <div class="card staff-card">
+                                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Prof. Rohan Joshi">
+                                        <div class="staff-details">
+                                            <h5 class="card-title">Prof. Rohan Joshi</h5>
+                                            <p class="staff-qualification">M.Tech (Data Science)</p>
+                                            <p class="card-text">Assistant Professor</p>
+                                            <div>
+                                                <span class="staff-specialization">Data Science</span>
+                                                <span class="staff-specialization">Big Data Analytics</span>
+                                            </div>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:rohan.joshi@gcoeara.ac.in">rohan.joshi@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543214</p>
+                                                <p><i class="fas fa-clock me-2"></i> 6 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Assistant Professor -->
+                                <div class="col-md-6 col-lg-4 mb-4" data-category="assistant">
+                                    <div class="card staff-card">
+                                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top staff-img" alt="Prof. Neha Singh">
+                                        <div class="staff-details">
+                                            <h5 class="card-title">Prof. Neha Singh</h5>
+                                            <p class="staff-qualification">M.Tech (Artificial Intelligence)</p>
+                                            <p class="card-text">Assistant Professor</p>
+                                            <div>
+                                                <span class="staff-specialization">AI & ML</span>
+                                                <span class="staff-specialization">Natural Language Processing</span>
+                                            </div>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:neha.singh@gcoeara.ac.in">neha.singh@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543215</p>
+                                                <p><i class="fas fa-clock me-2"></i> 5 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Non-Teaching Staff Section -->
+                        <section id="non-teaching" class="mb-5">
+                            <h2 class="section-title">Non-Teaching Staff</h2>
+                            
+                            <div class="row">
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-user-tie fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mr. Sanjay Pawar</h5>
+                                            <p class="card-text">Office Superintendent</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:sanjay.pawar@gcoeara.ac.in">sanjay.pawar@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543216</p>
+                                                <p><i class="fas fa-clock me-2"></i> 10 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-user-tie fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mrs. Anjali More</h5>
+                                            <p class="card-text">Clerk</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:anjali.more@gcoeara.ac.in">anjali.more@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543217</p>
+                                                <p><i class="fas fa-clock me-2"></i> 8 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-user-tie fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mr. Vikram Jadhav</h5>
+                                            <p class="card-text">Accountant</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:vikram.jadhav@gcoeara.ac.in">vikram.jadhav@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543218</p>
+                                                <p><i class="fas fa-clock me-2"></i> 12 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Lab Assistants Section -->
+                        <section id="lab-assistants" class="mb-5">
+                            <h2 class="section-title">Lab Assistants</h2>
+                            
+                            <div class="row">
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-flask fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mr. Mahesh Shinde</h5>
+                                            <p class="card-text">Senior Lab Assistant</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:mahesh.shinde@gcoeara.ac.in">mahesh.shinde@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543219</p>
+                                                <p><i class="fas fa-clock me-2"></i> 9 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-flask fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mr. Suresh Patil</h5>
+                                            <p class="card-text">Lab Assistant</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:suresh.patil@gcoeara.ac.in">suresh.patil@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543220</p>
+                                                <p><i class="fas fa-clock me-2"></i> 6 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card staff-card">
+                                        <div class="staff-details text-center">
+                                            <div class="mb-3">
+                                                <i class="fas fa-flask fa-3x text-primary"></i>
+                                            </div>
+                                            <h5 class="card-title">Mrs. Kavita Desai</h5>
+                                            <p class="card-text">Lab Assistant</p>
+                                            <div class="staff-contact">
+                                                <p><i class="fas fa-envelope me-2"></i> <a href="mailto:kavita.desai@gcoeara.ac.in">kavita.desai@gcoeara.ac.in</a></p>
+                                                <p><i class="fas fa-phone me-2"></i> +91-9876543221</p>
+                                                <p><i class="fas fa-clock me-2"></i> 4 years experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Staff Directory Section -->
+                        <section id="staff-directory" class="mb-5">
+                            <h2 class="section-title">Staff Directory</h2>
+                            
+                            <div class="table-responsive">
+                                <table class="staff-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Designation</th>
+                                            <th>Qualification</th>
+                                            <th>Specialization</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Dr. Rajesh Sharma</td>
+                                            <td>Professor & HOD</td>
+                                            <td>PhD</td>
+                                            <td>AI, Machine Learning</td>
+                                            <td><a href="mailto:rajesh.sharma@gcoeara.ac.in">rajesh.sharma@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543210</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prof. Sunita Patil</td>
+                                            <td>Professor</td>
+                                            <td>M.Tech</td>
+                                            <td>Database Systems, Data Mining</td>
+                                            <td><a href="mailto:sunita.patil@gcoeara.ac.in">sunita.patil@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543211</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prof. Amit Kumar</td>
+                                            <td>Associate Professor</td>
+                                            <td>M.Tech</td>
+                                            <td>Software Engineering, Web Technologies</td>
+                                            <td><a href="mailto:amit.kumar@gcoeara.ac.in">amit.kumar@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543212</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prof. Priya Deshmukh</td>
+                                            <td>Assistant Professor</td>
+                                            <td>M.Tech</td>
+                                            <td>Computer Networks, Cyber Security</td>
+                                            <td><a href="mailto:priya.deshmukh@gcoeara.ac.in">priya.deshmukh@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543213</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prof. Rohan Joshi</td>
+                                            <td>Assistant Professor</td>
+                                            <td>M.Tech</td>
+                                            <td>Data Science, Big Data Analytics</td>
+                                            <td><a href="mailto:rohan.joshi@gcoeara.ac.in">rohan.joshi@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543214</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prof. Neha Singh</td>
+                                            <td>Assistant Professor</td>
+                                            <td>M.Tech</td>
+                                            <td>AI & ML, Natural Language Processing</td>
+                                            <td><a href="mailto:neha.singh@gcoeara.ac.in">neha.singh@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543215</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mr. Sanjay Pawar</td>
+                                            <td>Office Superintendent</td>
+                                            <td>B.Com</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:sanjay.pawar@gcoeara.ac.in">sanjay.pawar@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543216</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mrs. Anjali More</td>
+                                            <td>Clerk</td>
+                                            <td>B.A.</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:anjali.more@gcoeara.ac.in">anjali.more@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543217</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mr. Vikram Jadhav</td>
+                                            <td>Accountant</td>
+                                            <td>M.Com</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:vikram.jadhav@gcoeara.ac.in">vikram.jadhav@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543218</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mr. Mahesh Shinde</td>
+                                            <td>Senior Lab Assistant</td>
+                                            <td>Diploma</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:mahesh.shinde@gcoeara.ac.in">mahesh.shinde@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543219</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mr. Suresh Patil</td>
+                                            <td>Lab Assistant</td>
+                                            <td>ITI</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:suresh.patil@gcoeara.ac.in">suresh.patil@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543220</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mrs. Kavita Desai</td>
+                                            <td>Lab Assistant</td>
+                                            <td>B.Sc</td>
+                                            <td>-</td>
+                                            <td><a href="mailto:kavita.desai@gcoeara.ac.in">kavita.desai@gcoeara.ac.in</a></td>
+                                            <td>+91-9876543221</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>Contact Us</h5>
+                    <p>
+                        Government College of Engineering & Research,<br>
+                        Avasari Khurd, Taluka - Ambegaon,<br>
+                        District - Pune, 412405
+                    </p>
+                    <p><i class="fas fa-phone me-2"></i> Phone: +91-2134-123456</p>
+                    <p><i class="fas fa-envelope me-2"></i> Email: info@gcoeara.ac.in</p>
+
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li><a href="about-us.php">About Institute</a></li>
+                                <li><a href="admission.php">Admissions</a></li>
+                                <li><a href="training-placement.php">Placements</a></li>
+                                <li><a href="notices.php">Notices</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li><a href="contact.php">Contact Us</a></li>
+                                <li><a href="grievances-readdressal.php">Grievance Redressal</a></li>
+                                <li><a href="rti.php">RTI</a></li>
+                                <li><a href="sitemap.php">Site Map</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Important Links</h5>
+                    <div class="useful-links">
+                        <a href="https://www.maharashtra.gov.in/" target="_blank">
+                            <img src="https://gcoeara.ac.in/images/usefull-logo-1.jpg" class="img-fluid me-2 mb-2" alt="Government of Maharashtra">
+                        </a>
+                        <a href="http://www.dtemaharashtra.gov.in/" target="_blank">
+                            <img src="https://gcoeara.ac.in/images/usefull-logo-2.jpg" class="img-fluid me-2 mb-2" alt="DTE Maharashtra">
+                        </a>
+                        <a href="https://www.aicte-india.org/" target="_blank">
+                            <img src="https://gcoeara.ac.in/images/usefull-logo-3.jpg" class="img-fluid me-2 mb-2" alt="AICTE">
+                        </a>
+                        <a href="https://msbte.org.in/" target="_blank">
+                            <img src="https://gcoeara.ac.in/images/usefull-logo-4.jpg" class="img-fluid me-2 mb-2" alt="MSBTE">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4 bg-light">
+
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0">Copyright &copy; 2023 GCOEAR, Avasari Khurd. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="/pdf/Mandatory Disclosure Latest - 21 Apr 2025.pdf" target="_blank">Mandatory Disclosure</a></li>
+                        <li class="list-inline-item"><a href="/pdf/RTI OFFICER INFORMATION.pdf" target="_blank">RTI Officers</a></li>
+                        <li class="list-inline-item"><a href="/pdf/RTI Information Part II.pdf" target="_blank">RTI Information</a></li>
+                        <li class="list-inline-item"><a href="/pdf/Citizen Charter.pdf" target="_blank">Citizen Charter</a></li>
+                        <li class="list-inline-item"><a href="/quotation20.php">Quotations</a></li>
+                    </ul>
+                </div>
+                <!-- Visitor Counter -->
+<div class="container mb-1">
+  <div class="d-flex justify-content-center">
+    <div class="card shadow-sm">
+      <div class="p-2 text-center">
+        <h6 class="mb-2">Total Visitors</h6>
+        <div class="d-flex align-items-center justify-content-center">
+          <i class="fas fa-users me-2 text-primary"></i>
+          <span class="h4 mb-0" id="visitorCount">143,582</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Go to Top Button -->
+    <a href="#" class="goToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Font Resize Script -->
+    <script>
+        (function($) {
+            $.fn.fontResize = function(options) {
+                var self = this;
+                
+                var changeFont = function(element, amount) {
+                    var baseFontSize = parseInt(element.css('font-size'), 10);
+                    var baseLineHeight = parseInt(element.css('line-height'), 10);
+                    element.css('font-size', baseFontSize + amount + 'px');
+                    element.css('line-height', baseLineHeight + amount + 'px');
+                };
+                
+                options.increaseBtn.on('click', function(e) {
+                    e.preventDefault();
+                    self.each(function(index, element) {
+                        changeFont($(element), 1);
+                    });
+                });
+                
+                options.decreaseBtn.on('click', function(e) {
+                    e.preventDefault();
+                    self.each(function(index, element) {
+                        changeFont($(element), -1);
+                    });
+                });
+            };
+        })(jQuery);
+
+        $(function() {
+            $('body,h1,h2,h3,h4,h5,h6,p,ul,ol,a,input,button').fontResize({
+                increaseBtn: $('#incfont'),
+                decreaseBtn: $('#decfont')
+            });
+        });
+    </script>
+
+    <!-- Smooth Scroll and Staff Filtering -->
+    <script>
+        $(document).ready(function() {
+            // Smooth scrolling for sidebar links
+            $('.staff-sidebar .nav-link').on('click', function(e) {
+                e.preventDefault();
+                var target = $(this).attr('href');
+                $('html, body').animate({
+                    scrollTop: $(target).offset().top - 100
+                }, 800);
+                
+                // Update active link
+                $('.staff-sidebar .nav-link').removeClass('active');
+                $(this).addClass('active');
+            });
+            
+            // Update active link on scroll
+            $(window).scroll(function() {
+                var scrollDistance = $(window).scrollTop() + 150;
+                
+                $('section').each(function(i) {
+                    if ($(this).position().top <= scrollDistance) {
+                        $('.staff-sidebar .nav-link.active').removeClass('active');
+                        $('.staff-sidebar .nav-link').eq(i).addClass('active');
+                    }
+                });
+            });
+
+            // Show/hide go to top button
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 200) {
+                    $('.goToTop').fadeIn();
+                } else {
+                    $('.goToTop').fadeOut();
+                }
+            });
+            
+            // Smooth scroll to top
+            $('.goToTop').click(function(e) {
+                e.preventDefault();
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+            
+            // Staff filtering functionality
+            $('.filter-buttons .btn').click(function() {
+                var filter = $(this).data('filter');
+                
+                // Update active button
+                $('.filter-buttons .btn').removeClass('active');
+                $(this).addClass('active');
+                
+                // Show/hide staff cards based on filter
+                if (filter === 'all') {
+                    $('[data-category]').show();
+                } else {
+                    $('[data-category]').hide();
+                    $('[data-category="' + filter + '"]').show();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

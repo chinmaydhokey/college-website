@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prof. Rajesh Sharma - Computer Engineering | GCOEARA</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #1e4359;
+        --accent-color: #dc3545;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+      }
+
+      .top-bar {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .college-name {
+        text-align: center;
+      }
+
+      .college-name h2 {
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .college-name p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .navbar {
+        background-color: var(--secondary-color) !important;
+        padding: 0;
+      }
+
+      .navbar-nav .nav-link {
+        color: white !important;
+        padding: 1rem 1.2rem;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .dropdown-menu {
+        border: none;
+        border-radius: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .dropdown-item {
+        padding: 0.6rem 1.2rem;
+        transition: all 0.2s;
+      }
+
+      .dropdown-item:hover {
+        background-color: #f8f9fa;
+        padding-left: 1.5rem;
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+      }
+
+      .footer {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 40px 0 20px;
+      }
+
+      .footer a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .footer a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        background-color: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        line-height: 36px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-color);
+      }
+
+      .goToTop {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s;
+      }
+
+      .goToTop:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-3px);
+      }
+
+      /* Staff Profile Specific Styles */
+      .staff-profile-hero {
+        background: linear-gradient(
+            rgba(30, 67, 89, 0.8),
+            rgba(30, 67, 89, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 60px 0 40px;
+      }
+
+      .staff-profile-content {
+        padding: 40px 0;
+      }
+
+      .staff-basic-info {
+        background-color: white;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .staff-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid black;
+        margin: 0 auto 20px;
+        display: block;
+      }
+
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      .info-table td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .info-table td:first-child {
+        font-weight: 600;
+        width: 30%;
+        color: var(--secondary-color);
+      }
+
+      .qualification-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+      }
+
+      .qualification-table th,
+      .qualification-table td {
+        padding: 12px 15px;
+        border: 1px solid #dee2e6;
+        text-align: left;
+      }
+
+      .qualification-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+      }
+
+      .qualification-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .experience-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+      }
+
+      .experience-table th,
+      .experience-table td {
+        padding: 12px 15px;
+        border: 1px solid #dee2e6;
+        text-align: left;
+      }
+
+      .experience-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+      }
+
+      .experience-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .publication-item {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .publication-item:last-child {
+        border-bottom: none;
+      }
+
+      .workshop-item {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .workshop-item:last-child {
+        border-bottom: none;
+      }
+
+      .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+      }
+
+      .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .breadcrumb-item.active {
+        color: #6c757d;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .logo-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .college-name {
+          margin: 15px 0;
+        }
+
+        .navbar-nav .nav-link {
+          padding: 0.8rem 1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .section-title {
+          font-size: 1.5rem;
+        }
+
+        .qualification-table,
+        .experience-table {
+          display: block;
+          overflow-x: auto;
+        }
+
+        .staff-photo {
+          width: 150px;
+          height: 150px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <span>Click to change the language</span>
+            <div id="google_translate_element"></div>
+          </div>
+          <div class="col-md-6 text-end">
+            <div class="font-size-changer">
+              <span>Font Size: </span>
+              <a id="decfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> -</a
+              >
+              <a id="incfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> +</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo-container">
+          <div class="colg-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-college-logo.png"
+              alt="College Logo"
+              class="img-fluid"
+              width="130"
+            />
+          </div>
+
+          <div class="college-container">
+            <div class="college-name">
+              <h2>शासकीय अभियांत्रिकी व संशोधन महाविद्यालय</h2>
+              <p>आवसरी खुर्द, तालुका - अंबेगाव, जिल्हा - पुणे, ४१२४०५</p>
+            </div>
+            <div class="college-name">
+              <h2>Government College of Engineering & Research</h2>
+              <p>Avasari Khurd, Taluka - Ambegaon, District - Pune, 412405</p>
+            </div>
+          </div>
+
+          <div class="govt-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-logo.png"
+              alt="Government Logo"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="bg-light py-2 border-bottom">
+      <div class="container">
+        <marquee>
+          <h6 class="mb-0 text-danger fw-bold">
+            DTE CODE - 6004, PUNE University CODE - CEGP014980, Pune University
+            Exam. Center No. : 4078, Automobile Engg. & Mechanical Engg.
+            Programmes are accredited by NBA upto 2027-28, Institute is
+            Accredited by NAAC with 'B' Grade upto 2029-30
+          </h6>
+        </marquee>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <!-- Toggler for mobile view -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar items -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto">
+            <!-- Home -->
+            <li class="nav-item">
+              <a class="nav-link" href="/index.php">Home</a>
+            </li>
+
+            <!-- About Us -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/about-us.php"
+                    >About the Institute</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/vision.php"
+                    >Mission, Vision, Goals & Core Values</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/rti.php"
+                    >Right To Information Act</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/contact.php">Contact Us</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Departments -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Departments</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/civil-engineering-about-us.php"
+                    >Civil Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/mechanical-department-about-us.php"
+                    >Mechanical Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item active"
+                    href="/computer-engineering-about-us.php"
+                    >Computer Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/electronics-telecommunication-about-us.php"
+                    >Electronics & Telecommunication</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/automobile-engineering-about-us.php"
+                    >Automobile Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/Instrumentation-control-about-us.php"
+                    >Instrumentation & Control</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="/applied-science-about-us.php"
+                    >Applied Sciences</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/exam-center.php"
+                    >Examination Section</a
+                  >
+                </li>
+                <li><a class="dropdown-item" href="/office.php">Office</a></li>
+                <li>
+                  <a class="dropdown-item" href="/workshop.php">Workshop</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Facilities -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Facilities</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/boys-hostel.php"
+                    >Boys Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/girls-hostel.php"
+                    >Girls Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/gymkhana.php">Gymkhana</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/library.php">Library</a>
+                </li>
+                <li><a class="dropdown-item" href="/edsuc.php">EDSUC</a></li>
+                <li>
+                  <a class="dropdown-item" href="/marathi-language-officer.php"
+                    >Marathi Language Officer</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/educational-verification.php"
+                    >Educational Verification</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Admissions -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/first-year-admissions.php"
+                    >First Year</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/direct-second-year-admissions.php"
+                    >Direct Second Year</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/fee-structure.php"
+                    >Fee Structure</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Notices -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Notices</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/office-notices.php"
+                    >Office Notices</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/academic-calendar.php"
+                    >Academic Calendar</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Placement Cell -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Placement Cell</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/tpo-message.php"
+                    >TPO's Message</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-activities.php"
+                    >Activities</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-collaborations.php"
+                    >Collaborations</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-events.php"
+                    >Events</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-instructions.php"
+                    >Common Instructions</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Governance -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Governance</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/committees.php">Committees</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/govt-resolutions.php"
+                    >Govt Resolutions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/tenders.php">Tenders</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- NAAC -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >NAAC</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/naac-iiqa.php">IIQA</a></li>
+                <li>
+                  <a class="dropdown-item" href="/naac-ssr.php">SSR Report</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-peer-report.php"
+                    >Peer Team Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-results.php"
+                    >Graphical Results</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-grade-sheet.php"
+                    >Grade Sheet</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-metrics.php"
+                    >Metric-wise Score</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-post-sanction.php"
+                    >Post Sanction GR</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-extended-profile.php"
+                    >Extended Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-qif.php"
+                    >Quality Indicator Framework</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Reports</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/aicte-approvals.php"
+                    >AICTE Approvals</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/audit-reports.php"
+                    >Audit Reports</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nba-chairperson-report.php"
+                    >NBA Chairperson Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nirf-reports.php"
+                    >NIRF Reports</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-3">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.php">Home</a></li>
+            <li class="breadcrumb-item">
+              <a href="/computer-engineering-about-us.php">Departments</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="/computer-engineering-staff.php"
+                >Computer Engineering Department Staff</a
+              >
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Prof. Rajesh Sharma
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Staff Profile Hero Section -->
+    <section class="staff-profile-hero">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold">Prof. Rajesh Sharma</h1>
+        <p class="lead">Assistant Professor, Computer Engineering Department</p>
+      </div>
+    </section>
+
+    <!-- Staff Profile Content -->
+    <section class="staff-profile-content">
+      <div class="container">
+        <!-- Basic Information -->
+        <div class="staff-basic-info">
+          <div class="row">
+            <div class="col-md-4 text-center">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Prof. Rajesh Sharma"
+                class="staff-photo"
+              />
+              <h4>Prof. Rajesh Sharma</h4>
+              <p class="text-muted">Assistant Professor</p>
+            </div>
+            <div class="col-md-8">
+              <table class="info-table">
+                <tr>
+                  <td>Name of Faculty:</td>
+                  <td>Rajesh Sharma</td>
+                </tr>
+                <tr>
+                  <td>Designation:</td>
+                  <td>Assistant Professor</td>
+                </tr>
+                <tr>
+                  <td>E-mail ID:</td>
+                  <td>
+                    <a href="mailto:rajesh_sharma@rediffmail.com"
+                      >rajesh_sharma@rediffmail.com</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Contact No:</td>
+                  <td>02133-230414</td>
+                </tr>
+                <tr>
+                  <td>Department:</td>
+                  <td>Computer Engineering</td>
+                </tr>
+                <tr>
+                  <td>Date of Joining:</td>
+                  <td>29/01/2011</td>
+                </tr>
+                <tr>
+                  <td>Total Experience:</td>
+                  <td>13+ Years</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Qualification -->
+        <div class="staff-basic-info">
+          <h2 class="section-title">Qualification</h2>
+          <table class="qualification-table">
+            <thead>
+              <tr>
+                <th>Qualification</th>
+                <th>Name of the Institute</th>
+                <th>University</th>
+                <th>Year of Passing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>M.Tech</td>
+                <td>Babasaheb Ambedkar Technological university, Lonere</td>
+                <td>BATU</td>
+                <td>2006</td>
+              </tr>
+              <tr>
+                <td>B.E.</td>
+                <td>Dr. D.Y.Patil College of Engg, Kolhapur</td>
+                <td>Shivaji University</td>
+                <td>2001</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Work Experience -->
+        <div class="staff-basic-info">
+          <h2 class="section-title">
+            Working Experience (Starting with current to old)
+          </h2>
+          <table class="experience-table">
+            <thead>
+              <tr>
+                <th>Experience Type</th>
+                <th>Institute / Company Name</th>
+                <th>Graduate/ Post Graduate Level</th>
+                <th>Designation</th>
+                <th>From</th>
+                <th>To</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Teaching</td>
+                <td>Govt. College of Engg. & Research, Avasari</td>
+                <td>Graduate</td>
+                <td>Asst. Professor</td>
+                <td>29/01/2011</td>
+                <td>Till date</td>
+              </tr>
+              <tr>
+                <td>Teaching</td>
+                <td>Padre Conceicao college of Engg, Verna, Goa</td>
+                <td>Graduate & Post Graduate</td>
+                <td>Lecturer & Asst. Professor</td>
+                <td>14/05/2007</td>
+                <td>28/01/2011</td>
+              </tr>
+              <tr>
+                <td>Teaching</td>
+                <td>S.S.P.M.'s College of Engineering, Kankavali</td>
+                <td>Graduate</td>
+                <td>Lecturer</td>
+                <td>12/09/2001</td>
+                <td>2004/2007</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Research Publications -->
+        <div class="staff-basic-info">
+          <h2 class="section-title">Research Publications</h2>
+          <div class="publication-item">
+            <h5>
+              A survey of decision tree learning algorithms: ID3,C4.5, C5.0 and
+              NeC4.5
+            </h5>
+            <p>
+              <strong>Conference/Journal:</strong> National Conference on
+              Engineering Technologies & Applications at 18th-19th November 2005
+            </p>
+            <p><strong>Year of Publication:</strong> 1st-2nd October 2005</p>
+          </div>
+          <div class="publication-item">
+            <h5>Neural Network Ensemble</h5>
+            <p>
+              <strong>Conference/Journal:</strong> National Conference on Sun
+              rising Technologies at Parshvanath College of Engineering, thane,
+              Mumbai
+            </p>
+            <p><strong>Year of Publication:</strong> 18th-19th November 2005</p>
+          </div>
+          <div class="publication-item">
+            <h5>Fingerprint Identification using space Invariant Transform</h5>
+            <p>
+              <strong>Conference/Journal:</strong> National level technical
+              symposium Quantum at RIT, Sakrale
+            </p>
+            <p><strong>Year of Publication:</strong> 24th -25th January 2006</p>
+          </div>
+          <div class="publication-item">
+            <h5>
+              Detection of left vertricle Ischemia and Infraction using high
+              frequency ICE Image of Myocardium
+            </h5>
+            <p>
+              <strong>Conference/Journal:</strong> National Conference of on
+              Bio-Medical Engineering at Sardar Patel College of Engineering
+            </p>
+            <p><strong>Year of Publication:</strong> 28th-29th March 2006</p>
+          </div>
+          <div class="publication-item">
+            <h5>Cluster Management for high availability services</h5>
+            <p>
+              <strong>Conference/Journal:</strong> National Conference on
+              Distributed Computing at Dr. D. Y. Patil College of Engineering
+            </p>
+            <p><strong>Year of Publication:</strong> 1st-2nd September 2006</p>
+          </div>
+          <div class="publication-item">
+            <h5>Migration of Open sockets efficiently using socket cloning</h5>
+            <p>
+              <strong>Conference/Journal:</strong> National Conference on
+              Distributed Computing at Dr. D.Y.Patil College of Engineering
+            </p>
+            <p><strong>Year of Publication:</strong> 1st-2nd September 2006</p>
+          </div>
+        </div>
+
+        <!-- Workshops/Seminars/Trainings -->
+        <div class="staff-basic-info">
+          <h2 class="section-title">Workshops/ Seminars/ Trainings</h2>
+          <div class="workshop-item">
+            <h5>Distributed Computing- Java Perspective</h5>
+            <p>
+              <strong>Institute:</strong> Smt. Kashibai Navale College of
+              Engineering, Pune
+            </p>
+            <p><strong>Duration:</strong> One week (16th – 20th Nov 2006)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Digital Image Processing</h5>
+            <p><strong>Institute:</strong> SIES, Mumbai</p>
+            <p><strong>Duration:</strong> Two weeks (18th – 29th Dec 2006)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Web Technologies</h5>
+            <p>
+              <strong>Institute:</strong> Shri Sant Gajanan Maharaj College of
+              Engineering, Shegaon
+            </p>
+            <p><strong>Duration:</strong> One week (4th – 8th Dec 2006)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Information Storage and Management</h5>
+            <p><strong>Institute:</strong> EMC2, Banglore</p>
+            <p><strong>Duration:</strong> One week (18th-22nd Aug 2008)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>JAVA2 Enterprise Edition</h5>
+            <p>
+              <strong>Institute:</strong> Padre Conceicao College of Engineering
+            </p>
+            <p><strong>Duration:</strong> One week (10th – 14th Nov 2008)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Image and video processing</h5>
+            <p><strong>Institute:</strong> IIT Kharagpur</p>
+            <p>
+              <strong>Duration:</strong> Two weeks (23rd Nov – 6th Dec 2009)
+            </p>
+          </div>
+          <div class="workshop-item">
+            <h5>Mobile application Development</h5>
+            <p><strong>Institute:</strong> SKN CoE, Pune</p>
+            <p><strong>Duration:</strong> One week (28 June – 2nd July 2010)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Network Simulator 2 (NS2)</h5>
+            <p><strong>Institute:</strong> SKN CoE, Pune</p>
+            <p><strong>Duration:</strong> One week (23rd – 27th Oct 2010)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>
+              Software Development Techniques for Teachers at Engineering &
+              Science Institutes
+            </h5>
+            <p><strong>Institute:</strong> IIT Bombay</p>
+            <p><strong>Duration:</strong> Two weeks (5th Nov – 4th Dec 2011)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>
+              Scientific Computations on General purpose Graphical Processing
+              Units (GPGPU)
+            </h5>
+            <p><strong>Institute:</strong> College of Engineering, Pune</p>
+            <p><strong>Duration:</strong> Two weeks (18th – 22nd June 2012)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Introduction to Research Methodologies</h5>
+            <p><strong>Institute:</strong> IIT Bombay</p>
+            <p>
+              <strong>Duration:</strong> Two weeks (25th June to 4th July 2012)
+            </p>
+          </div>
+          <div class="workshop-item">
+            <h5>Optimization Techniques and its applications to engineering</h5>
+            <p>
+              <strong>Institute:</strong> Govt. College of Engineering, Karad
+            </p>
+            <p><strong>Duration:</strong> One week (17th – 21st Dec 2012)</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Architecting software for cloud</h5>
+            <p>
+              <strong>Institute:</strong> Dept. of Computer Science & Engg., IIT
+              Kanpur
+            </p>
+            <p>
+              <strong>Duration:</strong> Six week online course (12th Dec 12–
+              30th Jan 13)
+            </p>
+          </div>
+          <div class="workshop-item">
+            <h5>Network Programming & Security Engineering</h5>
+            <p><strong>Institute:</strong> C-DAC, Hyderabad</p>
+            <p><strong>Duration:</strong> 3rd – 14th June</p>
+          </div>
+          <div class="workshop-item">
+            <h5>Computer Programming</h5>
+            <p><strong>Institute:</strong> IIT Bombay</p>
+            <p>
+              <strong>Duration:</strong> Online (15th May – 15th June 14),
+              Offline (16th June – 21st June 14)
+            </p>
+          </div>
+        </div>
+
+        <!-- Back to Staff List -->
+        <div class="text-center mt-5">
+          <a href="/staff.html" class="btn btn-primary"
+            ><i class="fas fa-arrow-left me-2"></i> Back to Staff List</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Contact Us</h5>
+            <p>
+              Government College of Engineering & Research,<br />
+              Avasari Khurd, Taluka - Ambegaon,<br />
+              District - Pune, 412405
+            </p>
+            <p><i class="fas fa-phone me-2"></i> Phone: +91-2134-123456</p>
+            <p>
+              <i class="fas fa-envelope me-2"></i> Email: info@gcoeara.ac.in
+            </p>
+
+            <div class="social-links mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Quick Links</h5>
+            <div class="row">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="about-us.php">About Institute</a></li>
+                  <li><a href="admission.php">Admissions</a></li>
+                  <li><a href="training-placement.php">Placements</a></li>
+                  <li><a href="notices.php">Notices</a></li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="contact.php">Contact Us</a></li>
+                  <li>
+                    <a href="grievances-readdressal.php">Grievance Redressal</a>
+                  </li>
+                  <li><a href="rti.php">RTI</a></li>
+                  <li><a href="sitemap.php">Site Map</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5>Important Links</h5>
+            <div class="useful-links">
+              <a href="https://www.maharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-1.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="Government of Maharashtra"
+                />
+              </a>
+              <a href="http://www.dtemaharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-2.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="DTE Maharashtra"
+                />
+              </a>
+              <a href="https://www.aicte-india.org/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-3.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="AICTE"
+                />
+              </a>
+              <a href="https://msbte.org.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-4.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="MSBTE"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 bg-light" />
+
+        <div class="row">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="mb-0">
+              Copyright &copy; 2023 GCOEAR, Avasari Khurd. All Rights Reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item">
+                <a
+                  href="/pdf/Mandatory Disclosure Latest - 21 Apr 2025.pdf"
+                  target="_blank"
+                  >Mandatory Disclosure</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI OFFICER INFORMATION.pdf" target="_blank"
+                  >RTI Officers</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI Information Part II.pdf" target="_blank"
+                  >RTI Information</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/Citizen Charter.pdf" target="_blank"
+                  >Citizen Charter</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/quotation20.php">Quotations</a>
+              </li>
+            </ul>
+          </div>
+          <div class="container mb-1">
+  <div class="d-flex justify-content-center">
+    <div class="card shadow-sm">
+      <div class="p-2 text-center">
+        <h6 class="mb-2">Total Visitors</h6>
+        <div class="d-flex align-items-center justify-content-center">
+          <i class="fas fa-users me-2 text-primary"></i>
+          <span class="h4 mb-0" id="visitorCount">143,582</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Go to Top Button -->
+    <a href="#" class="goToTop">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Google Translate -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+
+    <!-- Font Resize Script -->
+    <script>
+      (function ($) {
+        $.fn.fontResize = function (options) {
+          var self = this;
+
+          var changeFont = function (element, amount) {
+            var baseFontSize = parseInt(element.css("font-size"), 10);
+            var baseLineHeight = parseInt(element.css("line-height"), 10);
+            element.css("font-size", baseFontSize + amount + "px");
+            element.css("line-height", baseLineHeight + amount + "px");
+          };
+
+          options.increaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), 1);
+            });
+          });
+
+          options.decreaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), -1);
+            });
+          });
+        };
+      })(jQuery);
+
+      $(function () {
+        $("body,h1,h2,h3,h4,h5,h6,p,ul,ol,a,input,button").fontResize({
+          increaseBtn: $("#incfont"),
+          decreaseBtn: $("#decfont"),
+        });
+      });
+    </script>
+
+    <!-- Smooth Scroll and Go to Top -->
+    <script>
+      $(document).ready(function () {
+        // Show/hide go to top button
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 200) {
+            $(".goToTop").fadeIn();
+          } else {
+            $(".goToTop").fadeOut();
+          }
+        });
+
+        // Smooth scroll to top
+        $(".goToTop").click(function (e) {
+          e.preventDefault();
+          $("html, body").animate({ scrollTop: 0 }, 800);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #1e4359;
+        --accent-color: #dc3545;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+      }
+
+      .top-bar {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .college-name {
+        text-align: center;
+      }
+
+      .college-name h2 {
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .college-name p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .college-container {
+        display: flex;
+        flex-direction: column; /* default (mobile/small screens) → stack vertically */
+        gap: 0.5rem;
+      }
+
+      /* For laptop and larger screens */
+      @media (max-width: 992px) {
+        .college-container {
+          flex-direction: row; /* show side by side */
+          justify-content: center;
+          align-items: flex-start;
+          gap: 3rem;
+        }
+      }
+
+      .college-name {
+        text-align: center;
+      }
+
+      .navbar {
+        background-color: var(--secondary-color) !important;
+        padding: 0;
+      }
+
+      .navbar-nav .nav-link {
+        color: white !important;
+        padding: 1rem 1.2rem;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .dropdown-menu {
+        border: none;
+        border-radius: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .dropdown-item {
+        padding: 0.6rem 1.2rem;
+        transition: all 0.2s;
+      }
+
+      .dropdown-item:hover {
+        background-color: #f8f9fa;
+        padding-left: 1.5rem;
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+      }
+
+      .news-ticker {
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--accent-color);
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .principal-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .principal-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .quick-links {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      .quick-links ul {
+        padding-left: 20px;
+      }
+
+      .quick-links li {
+        margin-bottom: 10px;
+      }
+
+      .quick-links a {
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s;
+      }
+
+      .quick-links a:hover {
+        color: var(--primary-color);
+        padding-left: 5px;
+      }
+
+      .footer {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 40px 0 20px;
+      }
+
+      .footer a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .footer a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        background-color: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        line-height: 36px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-color);
+      }
+
+      .goToTop {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s;
+      }
+
+      .goToTop:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-3px);
+      }
+
+      /* Branch Page Specific Styles */
+      .branch-hero {
+        background: linear-gradient(
+            rgba(30, 67, 89, 0.8),
+            rgba(30, 67, 89, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0 60px;
+        text-align: center;
+      }
+
+      .branch-sidebar {
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        padding: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .branch-sidebar .sidebar-header {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 5px 5px 0 0;
+      }
+
+      .branch-sidebar .nav-link {
+        color: #333;
+        padding: 12px 20px;
+        border-bottom: 1px solid #e9ecef;
+        transition: all 0.3s;
+      }
+
+      .branch-sidebar .nav-link:hover,
+      .branch-sidebar .nav-link.active {
+        background-color: var(--primary-color);
+        color: white;
+        padding-left: 30px;
+      }
+
+      .branch-sidebar .nav-link:last-child {
+        border-bottom: none;
+      }
+
+      .branch-content {
+        padding: 30px;
+        background-color: white;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .staff-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        margin-bottom: 30px;
+      }
+
+      .staff-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .lab-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        margin-bottom: 30px;
+      }
+
+      .lab-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .gallery-item {
+        margin-bottom: 30px;
+        overflow: hidden;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .gallery-item img {
+        transition: all 0.3s;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .topper-card {
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--primary-color);
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .logo-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .college-name {
+          margin: 15px 0;
+        }
+
+        .navbar-nav .nav-link {
+          padding: 0.8rem 1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .section-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <span>Click to change the language</span>
+            <div id="google_translate_element"></div>
+          </div>
+          <div class="col-md-6 text-end">
+            <div class="font-size-changer">
+              <span>Font Size: </span>
+              <a id="decfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> -</a
+              >
+              <a id="incfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> +</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo-container">
+          <div class="colg-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-college-logo.png"
+              alt="College Logo"
+              class="img-fluid"
+              width="130"
+            />
+          </div>
+
+          <div class="college-container">
+            <div class="college-name">
+              <h2>शासकीय अभियांत्रिकी व संशोधन महाविद्यालय</h2>
+              <p>आवसरी खुर्द, तालुका - अंबेगाव, जिल्हा - पुणे, ४१२४०५</p>
+            </div>
+            <div class="college-name">
+              <h2>Government College of Engineering & Research</h2>
+              <p>Avasari Khurd, Taluka - Ambegaon, District - Pune, 412405</p>
+            </div>
+          </div>
+
+          <div class="govt-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-logo.png"
+              alt="Government Logo"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="bg-light py-2 border-bottom">
+      <div class="container">
+        <marquee>
+          <h6 class="mb-0 text-danger fw-bold">
+            DTE CODE - 6004, PUNE University CODE - CEGP014980, Pune University
+            Exam. Center No. : 4078, Automobile Engg. & Mechanical Engg.
+            Programmes are accredited by NBA upto 2027-28, Institute is
+            Accredited by NAAC with 'B' Grade upto 2029-30
+          </h6>
+        </marquee>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <!-- Toggler for mobile view -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar items -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto">
+            <!-- Home -->
+            <li class="nav-item">
+              <a class="nav-link" href="/index.php">Home</a>
+            </li>
+
+            <!-- About Us -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/about-us.php"
+                    >About the Institute</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/vision.php"
+                    >Mission, Vision, Goals & Core Values</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/rti.php"
+                    >Right To Information Act</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/contact.php">Contact Us</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Departments -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Departments</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/civil-engineering-about-us.php"
+                    >Civil Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/mechanical-department-about-us.php"
+                    >Mechanical Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item active"
+                    href="/computer-engineering-about-us.php"
+                    >Computer Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/electronics-telecommunication-about-us.php"
+                    >Electronics & Telecommunication</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/automobile-engineering-about-us.php"
+                    >Automobile Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/Instrumentation-control-about-us.php"
+                    >Instrumentation & Control</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="/applied-science-about-us.php"
+                    >Applied Sciences</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/exam-center.php"
+                    >Examination Section</a
+                  >
+                </li>
+                <li><a class="dropdown-item" href="/office.php">Office</a></li>
+                <li>
+                  <a class="dropdown-item" href="/workshop.php">Workshop</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Facilities -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Facilities</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/boys-hostel.php"
+                    >Boys Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/girls-hostel.php"
+                    >Girls Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/gymkhana.php">Gymkhana</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/library.php">Library</a>
+                </li>
+                <li><a class="dropdown-item" href="/edsuc.php">EDSUC</a></li>
+                <li>
+                  <a class="dropdown-item" href="/marathi-language-officer.php"
+                    >Marathi Language Officer</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/educational-verification.php"
+                    >Educational Verification</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Admissions -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/first-year-admissions.php"
+                    >First Year</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/direct-second-year-admissions.php"
+                    >Direct Second Year</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/fee-structure.php"
+                    >Fee Structure</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Notices -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Notices</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/office-notices.php"
+                    >Office Notices</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/academic-calendar.php"
+                    >Academic Calendar</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Placement Cell -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Placement Cell</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/tpo-message.php"
+                    >TPO's Message</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-activities.php"
+                    >Activities</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-collaborations.php"
+                    >Collaborations</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-events.php"
+                    >Events</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-instructions.php"
+                    >Common Instructions</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Governance -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Governance</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/committees.php">Committees</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/govt-resolutions.php"
+                    >Govt Resolutions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/tenders.php">Tenders</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- NAAC -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >NAAC</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/naac-iiqa.php">IIQA</a></li>
+                <li>
+                  <a class="dropdown-item" href="/naac-ssr.php">SSR Report</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-peer-report.php"
+                    >Peer Team Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-results.php"
+                    >Graphical Results</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-grade-sheet.php"
+                    >Grade Sheet</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-metrics.php"
+                    >Metric-wise Score</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-post-sanction.php"
+                    >Post Sanction GR</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-extended-profile.php"
+                    >Extended Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-qif.php"
+                    >Quality Indicator Framework</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Reports</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/aicte-approvals.php"
+                    >AICTE Approvals</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/audit-reports.php"
+                    >Audit Reports</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nba-chairperson-report.php"
+                    >NBA Chairperson Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nirf-reports.php"
+                    >NIRF Reports</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Students Corner -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students Corner</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/aicte-approvals.php"
+                    >Hackathon Club</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/audit-reports.php">ERC</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nba-chairperson-report.php"
+                    >NSS</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nirf-reports.php"
+                    >Cultural Club</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Branch Hero Section -->
+    <section class="branch-hero">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Computer Engineering Department</h1>
+        <p class="lead">
+          Empowering students with cutting-edge knowledge in computing
+          technologies
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="py-5">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar -->
+          <div class="col-lg-3 mb-4">
+            <div class="branch-sidebar sticky-top" style="top: 100px">
+              <div class="sidebar-header">
+                <h5 class="mb-0">Computer Engineering</h5>
+              </div>
+              <nav class="nav flex-column">
+                <a class="nav-link active" href="#about"
+                  ><i class="fas fa-info-circle me-2"></i>About Department</a
+                >
+                <a class="nav-link" href="#vision"
+                  ><i class="fas fa-bullseye me-2"></i>Vision, Mission, and
+                  PEOs</a
+                >
+                <a class="nav-link" href="#achievements"
+                  ><i class="fas fa-trophy me-2"></i>Achievements</a
+                >
+                <a class="nav-link" href="#events"
+                  ><i class="fas fa-calendar-alt me-2"></i>Events</a
+                >
+                <a class="nav-link" href="#laboratories"
+                  ><i class="fas fa-flask me-2"></i>Laboratories</a
+                >
+                <a class="nav-link" href="#staff"
+                  ><i class="fas fa-users me-2"></i>Staff</a
+                >
+                <a class="nav-link" href="#students"
+                  ><i class="fas fa-user-graduate me-2"></i>Student's
+                  Organization</a
+                >
+                <a class="nav-link" href="#gallery"
+                  ><i class="fas fa-images me-2"></i>Gallery</a
+                >
+                <a class="nav-link" href="#toppers"
+                  ><i class="fas fa-award me-2"></i>Topper's List</a
+                >
+                <a class="nav-link" href="#learning"
+                  ><i class="fas fa-book me-2"></i>Learning Material</a
+                >
+                <a class="nav-link" href="#timetable"
+                  ><i class="fas fa-clock me-2"></i>Timetable</a
+                >
+                <a class="nav-link" href="#syllabus"
+                  ><i class="fas fa-file-alt me-2"></i>Syllabus</a
+                >
+                <a class="nav-link" href="#results"
+                  ><i class="fas fa-chart-bar me-2"></i>Result Analysis</a
+                >
+              </nav>
+            </div>
+          </div>
+
+          <!-- Content Area -->
+          <div class="col-lg-9">
+            <div class="branch-content">
+              <!-- About Department Section -->
+              <section id="about" class="mb-5">
+                <h2 class="section-title">About Department</h2>
+                <p>
+                  The Department of Computer Engineering was established in the
+                  year 2009 with an intake of 60 students. The department has
+                  well-equipped laboratories with modern computing facilities
+                  and software. The department aims to provide quality education
+                  in the field of computer engineering and produce competent
+                  professionals.
+                </p>
+
+                <div class="row mt-4">
+                  <div class="col-md-6">
+                    <h5>Key Features</h5>
+                    <ul>
+                      <li>
+                        Well-equipped laboratories with latest hardware and
+                        software
+                      </li>
+                      <li>Industry-oriented curriculum</li>
+                      <li>Experienced and dedicated faculty</li>
+                      <li>Strong industry-academia collaboration</li>
+                      <li>Focus on research and innovation</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h5>Program Details</h5>
+                    <ul>
+                      <li><strong>Intake Capacity:</strong> 60 students</li>
+                      <li><strong>Duration:</strong> 4 years (8 semesters)</li>
+                      <li>
+                        <strong>Degree Awarded:</strong> Bachelor of Engineering
+                        (B.E.)
+                      </li>
+                      <li>
+                        <strong>Affiliated to:</strong> Savitribai Phule Pune
+                        University
+                      </li>
+                      <li><strong>Approved by:</strong> AICTE, New Delhi</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Vision, Mission, and PEOs Section -->
+              <section id="vision" class="mb-5">
+                <h2 class="section-title">Vision, Mission, and PEOs</h2>
+
+                <div class="card principal-card mb-4">
+                  <div class="card-body">
+                    <h4 class="card-title">Vision</h4>
+                    <p class="card-text">
+                      To be a center of excellence in Computer Engineering
+                      education, producing competent professionals with ethical
+                      values to serve the society.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card principal-card mb-4">
+                  <div class="card-body">
+                    <h4 class="card-title">Mission</h4>
+                    <ul>
+                      <li>
+                        To provide quality education in Computer Engineering
+                        through effective teaching-learning process.
+                      </li>
+                      <li>
+                        To promote research and innovation in collaboration with
+                        industry.
+                      </li>
+                      <li>
+                        To develop professionals with strong ethical values and
+                        social responsibility.
+                      </li>
+                      <li>
+                        To foster entrepreneurship and leadership qualities
+                        among students.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card principal-card">
+                  <div class="card-body">
+                    <h4 class="card-title">
+                      Program Educational Objectives (PEOs)
+                    </h4>
+                    <ol>
+                      <li>
+                        Graduates will have successful careers in Computer
+                        Engineering and related fields.
+                      </li>
+                      <li>
+                        Graduates will pursue higher education and engage in
+                        lifelong learning.
+                      </li>
+                      <li>
+                        Graduates will demonstrate professional ethics and
+                        social responsibility.
+                      </li>
+                      <li>
+                        Graduates will work effectively in teams and exhibit
+                        leadership qualities.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Achievements Section -->
+              <section id="achievements" class="mb-5">
+                <h2 class="section-title">Achievements</h2>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h5 class="card-title">Student Achievements</h5>
+                        <ul>
+                          <li>
+                            Won first prize in National Level Technical
+                            Competition - 2023
+                          </li>
+                          <li>
+                            Published 15 research papers in reputed journals
+                          </li>
+                          <li>Selected for Google Summer of Code - 2022</li>
+                          <li>Won hackathon organized by Tech Giants - 2023</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h5 class="card-title">Faculty Achievements</h5>
+                        <ul>
+                          <li>Received Best Teacher Award - 2022</li>
+                          <li>Completed PhD - 3 faculty members</li>
+                          <li>Received research grants worth ₹50 lakhs</li>
+                          <li>Published 2 books on advanced computing</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mt-4">
+                  <div class="card-body">
+                    <h5 class="card-title">Department Achievements</h5>
+                    <ul>
+                      <li>NBA Accreditation for 5 years</li>
+                      <li>MoU with 10+ industries for collaboration</li>
+                      <li>Placement record of 85% in 2022-23</li>
+                      <li>Organized 5 international conferences</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Events Section -->
+              <section id="events" class="mb-5">
+                <h2 class="section-title">Events</h2>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h5 class="card-title">Upcoming Events</h5>
+                        <div class="list-group list-group-flush">
+                          <div class="list-group-item">
+                            <h6>Tech Fest 2024</h6>
+                            <p class="mb-1">Date: 15-16 March 2024</p>
+                            <small class="text-muted"
+                              >National level technical festival</small
+                            >
+                          </div>
+                          <div class="list-group-item">
+                            <h6>Industry Interaction Program</h6>
+                            <p class="mb-1">Date: 25 March 2024</p>
+                            <small class="text-muted"
+                              >Session with industry experts</small
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h5 class="card-title">Past Events</h5>
+                        <div class="list-group list-group-flush">
+                          <div class="list-group-item">
+                            <h6>Workshop on AI/ML</h6>
+                            <p class="mb-1">Date: 10-12 January 2024</p>
+                            <small class="text-muted"
+                              >Hands-on training session</small
+                            >
+                          </div>
+                          <div class="list-group-item">
+                            <h6>Alumni Meet 2023</h6>
+                            <p class="mb-1">Date: 25 December 2023</p>
+                            <small class="text-muted"
+                              >Annual alumni gathering</small
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Laboratories Section -->
+              <section id="laboratories" class="mb-5">
+                <h2 class="section-title">Laboratories</h2>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="card lab-card">
+                      <div class="card-body">
+                        <h5 class="card-title">Programming Lab</h5>
+                        <p class="card-text">
+                          Equipped with 60 high-end computers with latest
+                          software for programming practice.
+                        </p>
+                        <ul>
+                          <li>Programming Languages: C, C++, Java, Python</li>
+                          <li>
+                            IDEs: Eclipse, NetBeans, PyCharm, Visual Studio
+                          </li>
+                          <li>Database: MySQL, Oracle</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="card lab-card">
+                      <div class="card-body">
+                        <h5 class="card-title">Networking Lab</h5>
+                        <p class="card-text">
+                          Dedicated lab for computer networking experiments and
+                          simulations.
+                        </p>
+                        <ul>
+                          <li>Cisco routers and switches</li>
+                          <li>Network simulation software</li>
+                          <li>Protocol analyzers</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="card lab-card">
+                      <div class="card-body">
+                        <h5 class="card-title">Project Lab</h5>
+                        <p class="card-text">
+                          Special lab for final year projects and research work.
+                        </p>
+                        <ul>
+                          <li>High-performance computing systems</li>
+                          <li>Specialized software tools</li>
+                          <li>Collaborative work environment</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="card lab-card">
+                      <div class="card-body">
+                        <h5 class="card-title">Hardware Lab</h5>
+                        <p class="card-text">
+                          Lab for microprocessor and microcontroller
+                          programming.
+                        </p>
+                        <ul>
+                          <li>Microprocessor kits (8085, 8086)</li>
+                          <li>
+                            Microcontroller boards (Arduino, Raspberry Pi)
+                          </li>
+                          <li>Embedded systems development tools</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Staff Section -->
+              <section id="staff" class="mb-5">
+                <h2 class="section-title">Staff</h2>
+
+                <div class="row">
+                  <div class="col-md-4 mb-4">
+                    <div class="card staff-card text-center">
+                      <div class="card-body">
+                        <img
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                          alt="HOD"
+                          class="rounded-circle mb-3"
+                          width="100"
+                          height="100"
+                        />
+                        <h5 class="card-title">Dr. Rajesh Sharma</h5>
+                        <p class="card-text">Head of Department</p>
+                        <p class="card-text">
+                          <small class="text-muted"
+                            >PhD, 15 years experience</small
+                          >
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="card staff-card text-center">
+                      <div class="card-body">
+                        <img
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                          alt="Professor"
+                          class="rounded-circle mb-3"
+                          width="100"
+                          height="100"
+                        />
+                        <h5 class="card-title">Prof. Sunita Patil</h5>
+                        <p class="card-text">Professor</p>
+                        <p class="card-text">
+                          <small class="text-muted"
+                            >M.Tech, 12 years experience</small
+                          >
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="card staff-card text-center">
+                      <div class="card-body">
+                        <img
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                          alt="Assistant Professor"
+                          class="rounded-circle mb-3"
+                          width="100"
+                          height="100"
+                        />
+                        <h5 class="card-title">Prof. Amit Kumar</h5>
+                        <p class="card-text">Assistant Professor</p>
+                        <p class="card-text">
+                          <small class="text-muted"
+                            >M.Tech, 8 years experience</small
+                          >
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center mt-4">
+                  <a href="/staff.html" class="btn btn-primary"
+                    >View Complete Staff List</a
+                  >
+                </div>
+              </section>
+
+              <!-- Student's Organization Section -->
+              <section id="students" class="mb-5">
+                <h2 class="section-title">Student's Organization</h2>
+
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h4>Computer Society of India (CSI) Student Chapter</h4>
+                    <p>
+                      The department has an active CSI student chapter that
+                      organizes various technical and non-technical events
+                      throughout the year.
+                    </p>
+
+                    <h5>Activities</h5>
+                    <ul>
+                      <li>Technical workshops and seminars</li>
+                      <li>Coding competitions</li>
+                      <li>Project exhibitions</li>
+                      <li>Guest lectures by industry experts</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Other Student Clubs</h4>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <h6>Programming Club</h6>
+                        <p>
+                          Focuses on enhancing programming skills through
+                          regular practice sessions.
+                        </p>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>Web Development Club</h6>
+                        <p>
+                          Works on web technologies and organizes hackathons.
+                        </p>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>AI/ML Club</h6>
+                        <p>
+                          Explores artificial intelligence and machine learning
+                          concepts.
+                        </p>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>Cyber Security Club</h6>
+                        <p>
+                          Focuses on cybersecurity awareness and ethical
+                          hacking.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Gallery Section -->
+              <section id="gallery" class="mb-5">
+                <h2 class="section-title">Gallery</h2>
+
+                <div class="row">
+                  <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                      <img
+                        src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                        alt="Lab Facility"
+                      />
+                      <div class="p-3">
+                        <h6>Programming Lab</h6>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                      <img
+                        src="https://images.unsplash.com/photo-1522542550221-31fd19575a7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                        alt="Event"
+                      />
+                      <div class="p-3">
+                        <h6>Technical Event</h6>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                      <img
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                        alt="Students"
+                      />
+                      <div class="p-3">
+                        <h6>Student Project</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center mt-4">
+                  <a href="#" class="btn btn-primary">View More Photos</a>
+                </div>
+              </section>
+
+              <!-- Topper's List Section -->
+              <section id="toppers" class="mb-5">
+                <h2 class="section-title">Topper's List</h2>
+
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h4>Academic Year 2022-23</h4>
+
+                    <div class="topper-card">
+                      <h5>1. Rohan Sharma - CGPA: 9.8</h5>
+                      <p>Secured 1st rank in University examinations</p>
+                    </div>
+
+                    <div class="topper-card">
+                      <h5>2. Priya Patel - CGPA: 9.7</h5>
+                      <p>Secured 2nd rank in University examinations</p>
+                    </div>
+
+                    <div class="topper-card">
+                      <h5>3. Amit Kumar - CGPA: 9.6</h5>
+                      <p>Secured 3rd rank in University examinations</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Academic Year 2021-22</h4>
+
+                    <div class="topper-card">
+                      <h5>1. Sneha Deshmukh - CGPA: 9.7</h5>
+                      <p>Secured 1st rank in University examinations</p>
+                    </div>
+
+                    <div class="topper-card">
+                      <h5>2. Rahul Joshi - CGPA: 9.6</h5>
+                      <p>Secured 2nd rank in University examinations</p>
+                    </div>
+
+                    <div class="topper-card">
+                      <h5>3. Neha Singh - CGPA: 9.5</h5>
+                      <p>Secured 3rd rank in University examinations</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Learning Material Section -->
+              <section id="learning" class="mb-5">
+                <h2 class="section-title">Learning Material</h2>
+
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h4>Course Materials</h4>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <h6>First Year</h6>
+                        <ul>
+                          <li><a href="#">Programming in C</a></li>
+                          <li><a href="#">Data Structures</a></li>
+                          <li><a href="#">Digital Electronics</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>Second Year</h6>
+                        <ul>
+                          <li><a href="#">Object Oriented Programming</a></li>
+                          <li><a href="#">Computer Networks</a></li>
+                          <li><a href="#">Database Management Systems</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>Third Year</h6>
+                        <ul>
+                          <li><a href="#">Artificial Intelligence</a></li>
+                          <li><a href="#">Web Technologies</a></li>
+                          <li><a href="#">Software Engineering</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>Final Year</h6>
+                        <ul>
+                          <li><a href="#">Machine Learning</a></li>
+                          <li><a href="#">Cloud Computing</a></li>
+                          <li><a href="#">Cyber Security</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Additional Resources</h4>
+                    <ul>
+                      <li><a href="#">Previous Year Question Papers</a></li>
+                      <li><a href="#">Laboratory Manuals</a></li>
+                      <li><a href="#">Project Guidelines</a></li>
+                      <li><a href="#">Reference Books</a></li>
+                      <li><a href="#">Online Learning Platforms</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Timetable Section -->
+              <section id="timetable" class="mb-5">
+                <h2 class="section-title">Timetable</h2>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Academic Timetable 2023-24</h4>
+                    <p>Download the timetable for different semesters:</p>
+
+                    <div class="row">
+                      <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                          <div class="card-body">
+                            <i
+                              class="fas fa-file-pdf fa-3x text-danger mb-3"
+                            ></i>
+                            <h6>First Year</h6>
+                            <a href="#" class="btn btn-sm btn-primary mt-2"
+                              >Download</a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                          <div class="card-body">
+                            <i
+                              class="fas fa-file-pdf fa-3x text-danger mb-3"
+                            ></i>
+                            <h6>Second Year</h6>
+                            <a href="#" class="btn btn-sm btn-primary mt-2"
+                              >Download</a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                          <div class="card-body">
+                            <i
+                              class="fas fa-file-pdf fa-3x text-danger mb-3"
+                            ></i>
+                            <h6>Third Year</h6>
+                            <a href="#" class="btn btn-sm btn-primary mt-2"
+                              >Download</a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                          <div class="card-body">
+                            <i
+                              class="fas fa-file-pdf fa-3x text-danger mb-3"
+                            ></i>
+                            <h6>Final Year</h6>
+                            <a href="#" class="btn btn-sm btn-primary mt-2"
+                              >Download</a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Syllabus Section -->
+              <section id="syllabus" class="mb-5">
+                <h2 class="section-title">Syllabus</h2>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Curriculum Structure</h4>
+                    <p>
+                      The syllabus is designed as per the guidelines of
+                      Savitribai Phule Pune University and AICTE.
+                    </p>
+
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Semester</th>
+                            <th>Core Subjects</th>
+                            <th>Electives</th>
+                            <th>Credits</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>I & II</td>
+                            <td>Basic Engineering, Mathematics, Programming</td>
+                            <td>-</td>
+                            <td>24</td>
+                          </tr>
+                          <tr>
+                            <td>III & IV</td>
+                            <td>Data Structures, Algorithms, DBMS</td>
+                            <td>Departmental Elective I</td>
+                            <td>26</td>
+                          </tr>
+                          <tr>
+                            <td>V & VI</td>
+                            <td>Computer Networks, Software Engineering</td>
+                            <td>Departmental Elective II, Open Elective</td>
+                            <td>28</td>
+                          </tr>
+                          <tr>
+                            <td>VII & VIII</td>
+                            <td>Project Work, Industrial Training</td>
+                            <td>Departmental Elective III, IV</td>
+                            <td>30</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="text-center mt-4">
+                      <a href="#" class="btn btn-primary me-3"
+                        >Download Detailed Syllabus</a
+                      >
+                      <a href="#" class="btn btn-outline-primary"
+                        >University Curriculum</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Result Analysis Section -->
+              <section id="results" class="mb-5">
+                <h2 class="section-title">Result Analysis</h2>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h4>Academic Performance</h4>
+
+                    <div class="row mb-4">
+                      <div class="col-md-6">
+                        <h5>Pass Percentage (Last 3 Years)</h5>
+                        <canvas
+                          id="resultChart"
+                          width="400"
+                          height="200"
+                        ></canvas>
+                      </div>
+                      <div class="col-md-6">
+                        <h5>University Ranking</h5>
+                        <ul>
+                          <li>2022-23: 5 students in University Top 20</li>
+                          <li>2021-22: 4 students in University Top 20</li>
+                          <li>2020-21: 6 students in University Top 20</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Academic Year</th>
+                            <th>Pass Percentage</th>
+                            <th>First Class</th>
+                            <th>Distinction</th>
+                            <th>University Rankers</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>2022-23</td>
+                            <td>92%</td>
+                            <td>45%</td>
+                            <td>35%</td>
+                            <td>5</td>
+                          </tr>
+                          <tr>
+                            <td>2021-22</td>
+                            <td>88%</td>
+                            <td>42%</td>
+                            <td>32%</td>
+                            <td>4</td>
+                          </tr>
+                          <tr>
+                            <td>2020-21</td>
+                            <td>90%</td>
+                            <td>40%</td>
+                            <td>30%</td>
+                            <td>6</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Contact Us</h5>
+            <p>
+              Government College of Engineering & Research,<br />
+              Avasari Khurd, Taluka - Ambegaon,<br />
+              District - Pune, 412405
+            </p>
+            <p><i class="fas fa-phone me-2"></i> Phone: +91-2134-123456</p>
+            <p>
+              <i class="fas fa-envelope me-2"></i> Email: info@gcoeara.ac.in
+            </p>
+
+            <div class="social-links mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Quick Links</h5>
+            <div class="row">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="about-us.php">About Institute</a></li>
+                  <li><a href="admission.php">Admissions</a></li>
+                  <li><a href="training-placement.php">Placements</a></li>
+                  <li><a href="notices.php">Notices</a></li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="contact.php">Contact Us</a></li>
+                  <li>
+                    <a href="grievances-readdressal.php">Grievance Redressal</a>
+                  </li>
+                  <li><a href="rti.php">RTI</a></li>
+                  <li><a href="sitemap.php">Site Map</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5>Important Links</h5>
+            <div class="useful-links">
+              <a href="https://www.maharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-1.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="Government of Maharashtra"
+                />
+              </a>
+              <a href="http://www.dtemaharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-2.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="DTE Maharashtra"
+                />
+              </a>
+              <a href="https://www.aicte-india.org/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-3.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="AICTE"
+                />
+              </a>
+              <a href="https://msbte.org.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-4.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="MSBTE"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 bg-light" />
+
+        <div class="row">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="mb-0">
+              Copyright &copy; 2023 GCOEAR, Avasari Khurd. All Rights Reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item">
+                <a
+                  href="/pdf/Mandatory Disclosure Latest - 21 Apr 2025.pdf"
+                  target="_blank"
+                  >Mandatory Disclosure</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI OFFICER INFORMATION.pdf" target="_blank"
+                  >RTI Officers</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI Information Part II.pdf" target="_blank"
+                  >RTI Information</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/Citizen Charter.pdf" target="_blank"
+                  >Citizen Charter</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/quotation20.php">Quotations</a>
+              </li>
+            </ul>
+          </div>
+          <div class="container mb-1">
+  <div class="d-flex justify-content-center">
+    <div class="card shadow-sm">
+      <div class="p-2 text-center">
+        <h6 class="mb-2">Total Visitors</h6>
+        <div class="d-flex align-items-center justify-content-center">
+          <i class="fas fa-users me-2 text-primary"></i>
+          <span class="h4 mb-0" id="visitorCount">143,582</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    
+     </footer>
+
+    <!-- Go to Top Button -->
+    <a href="#" class="goToTop">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js for result analysis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Translate -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+
+    <!-- Font Resize Script -->
+    <script>
+      (function ($) {
+        $.fn.fontResize = function (options) {
+          var self = this;
+
+          var changeFont = function (element, amount) {
+            var baseFontSize = parseInt(element.css("font-size"), 10);
+            var baseLineHeight = parseInt(element.css("line-height"), 10);
+            element.css("font-size", baseFontSize + amount + "px");
+            element.css("line-height", baseLineHeight + amount + "px");
+          };
+
+          options.increaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), 1);
+            });
+          });
+
+          options.decreaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), -1);
+            });
+          });
+        };
+      })(jQuery);
+
+      $(function () {
+        $("body,h1,h2,h3,h4,h5,h6,p,ul,ol,a,input,button").fontResize({
+          increaseBtn: $("#incfont"),
+          decreaseBtn: $("#decfont"),
+        });
+      });
+    </script>
+
+    <!-- Smooth Scroll and Go to Top -->
+    <script>
+      $(document).ready(function () {
+        // Smooth scrolling for sidebar links
+        $(".branch-sidebar .nav-link").on("click", function (e) {
+          e.preventDefault();
+          var target = $(this).attr("href");
+          $("html, body").animate(
+            {
+              scrollTop: $(target).offset().top - 100,
+            },
+            800
+          );
+
+          // Update active link
+          $(".branch-sidebar .nav-link").removeClass("active");
+          $(this).addClass("active");
+        });
+
+        // Update active link on scroll
+        $(window).scroll(function () {
+          var scrollDistance = $(window).scrollTop() + 150;
+
+          $("section").each(function (i) {
+            if ($(this).position().top <= scrollDistance) {
+              $(".branch-sidebar .nav-link.active").removeClass("active");
+              $(".branch-sidebar .nav-link").eq(i).addClass("active");
+            }
+          });
+        });
+
+        // Show/hide go to top button
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 200) {
+            $(".goToTop").fadeIn();
+          } else {
+            $(".goToTop").fadeOut();
+          }
+        });
+
+        // Smooth scroll to top
+        $(".goToTop").click(function (e) {
+          e.preventDefault();
+          $("html, body").animate({ scrollTop: 0 }, 800);
+        });
+
+        // Initialize chart for result analysis
+        var ctx = document.getElementById("resultChart").getContext("2d");
+        var resultChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["2020-21", "2021-22", "2022-23"],
+            datasets: [
+              {
+                label: "Pass Percentage",
+                data: [90, 88, 92],
+                backgroundColor: [
+                  "rgba(54, 162, 235, 0.7)",
+                  "rgba(54, 162, 235, 0.7)",
+                  "rgba(54, 162, 235, 0.7)",
+                ],
+                borderColor: [
+                  "rgba(54, 162, 235, 1)",
+                  "rgba(54, 162, 235, 1)",
+                  "rgba(54, 162, 235, 1)",
+                ],
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+              },
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

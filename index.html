@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Government College of Engineering & Research, Avasari Khurd</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #1e4359;
+        --accent-color: #dc3545;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .text-muted { color: #495057; } /* Darker gray for better contrast */      
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+      }
+
+      .top-bar {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+      }
+
+      #mainCarousel .carousel-item img {
+        height: 500px; /* fixed height for all slides */
+        object-fit: cover; /* crop to fill without distortion */
+        width: 100%; /* always full width */
+      }
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .college-name {
+        text-align: center;
+      }
+
+      .college-name h2 {
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .college-name p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .navbar {
+        background-color: var(--secondary-color) !important;
+        padding: 0;
+      }
+
+      .navbar-nav .nav-link {
+        color: white !important;
+        padding: 1rem 1.2rem;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .dropdown-menu {
+        border: none;
+        border-radius: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .dropdown-item {
+        padding: 0.6rem 1.2rem;
+        transition: all 0.2s;
+      }
+
+      .dropdown-item:hover {
+        background-color: #f8f9fa;
+        padding-left: 1.5rem;
+      }
+
+      .carousel-item img {
+        height: 500px;
+        object-fit: cover;
+      }
+
+      .carousel-caption {
+        background-color: rgba(0, 0, 0, 0.8);
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+      }
+
+      .news-ticker {
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--accent-color);
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .news-title a {
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s;
+      }
+
+      .news-title a:hover {
+        color: var(--primary-color);
+      }
+
+      .skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  z-index: 10000;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 6px;
+}
+
+      .principal-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .principal-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .quick-links {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      .quick-links ul {
+        padding-left: 20px;
+      }
+
+      .quick-links li {
+        margin-bottom: 10px;
+      }
+
+      .quick-links a {
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s;
+      }
+
+      .quick-links a:hover {
+        color: var(--primary-color);
+        padding-left: 5px;
+      }
+
+      .footer {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 40px 0 20px;
+      }
+
+      .footer a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .footer a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        background-color: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        line-height: 36px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-color);
+      }
+
+      .goToTop {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s;
+      }
+
+      .goToTop:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-3px);
+      }
+      .college-container {
+  display: flex;
+  flex-direction: column; /* default (mobile/small screens) → stack vertically */
+  gap: 0.5rem;
+}
+
+/* For laptop and larger screens */
+@media (max-width: 992px) {
+  .college-container {
+    flex-direction: row; /* show side by side */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+}
+
+.college-name {
+  text-align: center;
+}
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .logo-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .college-name {
+          margin: 15px 0;
+        }
+
+        .navbar-nav .nav-link {
+          padding: 0.8rem 1rem;
+        }
+
+        .carousel-item img {
+          height: 400px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .carousel-item img {
+          height: 300px;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Bar -->
+     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="top-bar">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <span>Click to change the language</span>
+            <div id="google_translate_element"></div>
+          </div>
+          <div class="col-md-6 text-end">
+            <div class="font-size-changer">
+              <span>Font Size: </span>
+              <a id="decfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> -</a
+              >
+              <a id="incfont" class="btn btn-sm btn-outline-light"
+                ><i class="fas fa-font"></i> +</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo-container">
+          <div class="colg-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-college-logo.png"
+              alt="College Logo"
+              class="img-fluid"
+              width="130"
+            />
+          </div>
+
+          <div class="college-container">
+            <div class="college-name">
+              <h2>शासकीय अभियांत्रिकी व संशोधन महाविद्यालय</h2>
+              <p>आवसरी खुर्द, तालुका - अंबेगाव, जिल्हा - पुणे, ४१२४०५</p>
+            </div>
+            <div class="college-name">
+              <h2>Government College of Engineering & Research</h2>
+              <p>Avasari Khurd, Taluka - Ambegaon, District - Pune, 412405</p>
+            </div>
+          </div>
+
+          <div class="govt-logo">
+            <img
+              src="https://gcoeara.ac.in/images/govt-logo.png"
+              alt="Government Logo"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="bg-light py-2 border-bottom">
+      <div class="container">
+        <marquee>
+          <h6 class="mb-0 text-danger fw-bold">
+            DTE CODE - 6004, PUNE University CODE - CEGP014980, Pune University
+            Exam. Center No. : 4078, Automobile Engg. & Mechanical Engg.
+            Programmes are accredited by NBA upto 2027-28, Institute is
+            Accredited by NAAC with 'B' Grade upto 2029-30
+          </h6>
+        </marquee>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <!-- Toggler for mobile view -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar items -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto">
+            <!-- Home -->
+            <li class="nav-item">
+              <a class="nav-link" href="/index.php">Home</a>
+            </li>
+
+            <!-- About Us -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/about-us.php"
+                    >About the Institute</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/vision.php"
+                    >Mission, Vision, Goals & Core Values</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/rti.php"
+                    >Right To Information Act</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/contact.php">Contact Us</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Departments -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Departments</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/civil-engineering-about-us.php"
+                    >Civil Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/mechanical-department-about-us.php"
+                    >Mechanical Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/branch.html"
+                    >Computer Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/electronics-telecommunication-about-us.php"
+                    >Electronics & Telecommunication</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/automobile-engineering-about-us.php"
+                    >Automobile Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/Instrumentation-control-about-us.php"
+                    >Instrumentation & Control</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="/applied-science-about-us.php"
+                    >Applied Sciences</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/exam-center.php"
+                    >Examination Section</a
+                  >
+                </li>
+                <li><a class="dropdown-item" href="/office.php">Office</a></li>
+                <li>
+                  <a class="dropdown-item" href="/workshop.php">Workshop</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Facilities -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Facilities</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/boys-hostel.php"
+                    >Boys Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/girls-hostel.php"
+                    >Girls Hostel</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/gymkhana.php">Gymkhana</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/library.php">Library</a>
+                </li>
+                <li><a class="dropdown-item" href="/edsuc.php">EDSUC</a></li>
+                <li>
+                  <a class="dropdown-item" href="/marathi-language-officer.php"
+                    >Marathi Language Officer</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/educational-verification.php"
+                    >Educational Verification</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Admissions -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/first-year-admissions.php"
+                    >First Year</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="/direct-second-year-admissions.php"
+                    >Direct Second Year</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/fee-structure.php"
+                    >Fee Structure</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Notices -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Notices</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/office-notices.php"
+                    >Office Notices</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/academic-calendar.php"
+                    >Academic Calendar</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Placement Cell -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Placement Cell</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/tpo-message.php"
+                    >TPO’s Message</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-activities.php"
+                    >Activities</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-collaborations.php"
+                    >Collaborations</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-events.php"
+                    >Events</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/placement-instructions.php"
+                    >Common Instructions</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Governance -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Governance</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/committees.php">Committees</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/govt-resolutions.php"
+                    >Govt Resolutions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/tenders.php">Tenders</a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- NAAC -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >NAAC</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/naac-iiqa.php">IIQA</a></li>
+                <li>
+                  <a class="dropdown-item" href="/naac-ssr.php">SSR Report</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-peer-report.php"
+                    >Peer Team Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-results.php"
+                    >Graphical Results</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-grade-sheet.php"
+                    >Grade Sheet</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-metrics.php"
+                    >Metric-wise Score</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-post-sanction.php"
+                    >Post Sanction GR</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-extended-profile.php"
+                    >Extended Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/naac-qif.php"
+                    >Quality Indicator Framework</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Reports</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/aicte-approvals.php"
+                    >AICTE Approvals</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/audit-reports.php"
+                    >Audit Reports</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nba-chairperson-report.php"
+                    >NBA Chairperson Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nirf-reports.php"
+                    >NIRF Reports</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Students Corner -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students Corner</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="https://hackathonclub.gcoeara.ac.in"
+                    >Hackathon Club</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/audit-reports.php">ERC</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nba-chairperson-report.php"
+                    >NSS</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/nirf-reports.php"
+                    >Cultural Club</a
+                  >
+                </li>
+              </ul>
+                    </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Carousel / Hero Section -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="carousel-image-container">
+                            <img src="https://gcoeara.ac.in/images/mainpage/staff.jpg" alt="Campus Image">
+                        </div>
+                        <!-- <div class="carousel-caption">
+                            <h5>Welcome to GCOEARA</h5>
+                            <p>Premier engineering education with excellence</p>
+                        </div> -->
+                    </div>
+                    <div class="carousel-item">
+                        <div class="carousel-image-container">
+                            <img src="https://gcoeara.ac.in/images/mainpage/auditorium2.jpg" alt="Campus Image">
+                        </div>
+                        <!-- <div class="carousel-caption">
+                            <h5>State-of-the-art Infrastructure</h5>
+                            <p>Modern facilities for quality education</p>
+                        </div> -->
+                    </div>
+                    <div class="carousel-item">
+                        <div class="carousel-image-container">
+                            <img src="https://gcoeara.ac.in/images/mainpage/nba.jpg" alt="Campus Image">
+                        </div>
+                        <!-- <div class="carousel-caption">
+                            <h5>NBA Accredited Programs</h5>
+                            <p>Quality education recognized nationally</p>
+                        </div> -->
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+        </div>
+
+
+    <!-- Main Content -->
+    <main class="py-5">
+      <div class="container">
+        <!-- Flash News Section -->
+        <div class="row mb-5">
+          <div class="col-md-8">
+            <div class="news-ticker">
+              <h4 class="section-title">Flash News</h4>
+              <marquee
+                behavior="scroll"
+                direction="left"
+                onmouseover="this.stop();"
+                onmouseout="this.start();"
+              >
+              <div class="news-title">
+                <a
+                href="/pdf/2025/SIP-25-26-Circular-with-modified-schedule_compressed.pdf"
+                >
+                <i class="fas fa-bell text-danger me-2"></i>Student
+                Induction Programme - FE and DSE Student - 2025-26
+              </a>
+            </div>
+          </marquee>
+        </div>
+        
+        <div class="vision-mission">
+          <h4 class="section-title">About Our Institute</h4>
+          <p>
+              Government College of Engineering & Research, Avasari Khurd, established in June 2009, by Government of Maharashtra, with an aim to spread technical education in the rural parts of Maharashtra in order to produce technically strong manpower by providing world class facilities and state-of-the-art infrastructure.
+          </p>
+          <h4 class="section-title">Institute Vision & Mission</h4>
+              <div class="card principal-card">
+                <div class="card-body">
+                  <h5 class="card-title">Vision Statement</h5>
+                  <p class="card-text">
+                    Educational institution for Empowerment through
+                    technological excellence towards sustainable development
+                  </p>
+
+                  <h5 class="card-title mt-4">Mission Statement</h5>
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item border-0">
+                      <i class="fas fa-arrow-right text-primary me-2"></i>Value
+                      based and demand driven education using best practices
+                    </li>
+                    <li class="list-group-item border-0">
+                      <i class="fas fa-arrow-right text-primary me-2"></i
+                      >Promotion of research, innovation and entrepreneurship
+                    </li>
+                    <li class="list-group-item border-0">
+                      <i class="fas fa-arrow-right text-primary me-2"></i
+                      >Commitment to sustainable solutions in service of society
+                    </li>
+                    <li class="list-group-item border-0">
+                      <i class="fas fa-arrow-right text-primary me-2"></i
+                      >Capability to face local and global challenges
+                    </li>
+                  </ul>
+                  <a href="vision.php" class="btn btn-primary mt-3"
+                    >Learn More</a
+                  >
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-md-4">
+            <div class="news-events mb-5">
+              <h4 class="section-title">News & Events</h4>
+              <div class="list-group">
+                <a
+                  href="/news/gunvant_adhypak.php"
+                  class="list-group-item list-group-item-action"
+                >
+                  <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">गुणवंत अध्यापक पुरस्कार - २०२४-२५</h6>
+                    <small class="text-muted">3 days ago</small>
+                  </div>
+                  <small class="text-muted"
+                    >Dr. Milind R. Bongulwar honored with Gunvant Adhyapak
+                    Award</small
+                  >
+                </a>
+                <a
+                  href="/news/nceesd.php"
+                  class="list-group-item list-group-item-action"
+                >
+                  <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">
+                      International Conference on Energy and Environment
+                    </h6>
+                    <small class="text-muted">1 week ago</small>
+                  </div>
+                  <small class="text-muted">20-21 August 2024 at campus</small>
+                </a>
+                <a
+                  href="/news/auditorium.php"
+                  class="list-group-item list-group-item-action"
+                >
+                  <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">New Auditorium Inauguration</h6>
+                    <small class="text-muted">2 weeks ago</small>
+                  </div>
+                  <small class="text-muted"
+                    >Kavayitri Shanta Shelke Natyagruha inaugurated</small
+                  >
+                </a>
+              </div>
+              <a
+                href="news-events.php"
+                class="btn btn-outline-primary mt-3 w-100"
+                >View All News</a
+              >
+            </div>
+
+            <div class="student-corner">
+              <h4 class="section-title">Student Corner</h4>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <i class="fas fa-users fa-2x text-primary mb-3"></i>
+                      <h6 class="card-title">Student Life</h6>
+                      <a
+                        href="students-life-gallery.php"
+                        class="stretched-link"
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                      <h6 class="card-title">Email</h6>
+                      <a
+                        href="https://mail.google.com/a/gcoeara.ac.in"
+                        class="stretched-link"
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <i
+                        class="fas fa-graduation-cap fa-2x text-primary mb-3"
+                      ></i>
+                      <h6 class="card-title">Alumni</h6>
+                      <a href="alumni1.php" class="stretched-link"></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <i
+                        class="fas fa-hands-helping fa-2x text-primary mb-3"
+                      ></i>
+                      <h6 class="card-title">NSS</h6>
+                      <a href="nss-about-us.php" class="stretched-link"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principal's Message & Quick Links -->
+        <div class="row mb-5">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <div class="card principal-card h-100">
+              <div class="card-body text-center">
+                <img
+                  src="https://gcoeara.ac.in/images/nehe.jpg"
+                  alt="Principal"
+                  class="rounded-circle mb-3"
+                  width="120"
+                />
+                <h4 class="card-title">Principal's Message</h4>
+                <p class="card-text">
+                  It is indeed a pleasure to welcome you all to Government
+                  College of Engineering and Research, Avasari. Our Institute,
+                  spread over 50 acres of land, is located in nature's lap with
+                  pollution free and conducive study environment.
+                </p>
+                <a href="principal-info.php" class="btn btn-primary"
+                  >Read More</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <div class="card h-100">
+              <div class="card-body text-center">
+                <h4 class="card-title mb-4">Visual Tour Of Campus</h4>
+                <div class="ratio ratio-16x9">
+                  <iframe
+                    src="https://www.youtube.com/embed/2Y6x6r0gVhk"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="quick-links h-100">
+              <h4 class="section-title">Quick Links</h4>
+              <ul>
+                <li><a href="about-us.php">About Institute</a></li>
+                <li>
+                  <a href="vision.php">Vision & Mission of the Institute</a>
+                </li>
+                <li><a href="contact.php">Contact Us</a></li>
+                <li>
+                  <a href="http://ropune.org.in/" target="_blank">JDTE</a>
+                </li>
+                <li>
+                  <a href="http://www.dtemaharashtra.gov.in/" target="_blank"
+                    >DTE, Maharashtra</a
+                  >
+                </li>
+                <li>
+                  <a href="https://www.maharashtra.gov.in" target="_blank"
+                    >Govt. of Maharashtra</a
+                  >
+                </li>
+                <li>
+                  <a href="http://www.unipune.ac.in" target="_blank"
+                    >S. P. Pune University</a
+                  >
+                </li>
+                <li>
+                  <a href="prevention-of-ragging.php">Prevention of Ragging</a>
+                </li>
+                <li>
+                  <a href="AllCommittes-Cells.php">All Committees and Cells</a>
+                </li>
+                <li>
+                  <a href="grievances-readdressal.php">Grievances Redressal</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honorable Persons -->
+        <div class="row mb-5">
+          <div class="col-12">
+            <h4 class="section-title">Leadership</h4>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/devendra%20fadanvis.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Shri. Devendra Fadanvis"
+            />
+            <h6 class="mb-1">Shri. Devendra Fadanvis</h6>
+            <p class="text-muted small">
+              Honorable Chief Minister<br />Maharashtra
+            </p>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/eknath%20shinde.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Shri. Eknath Shinde"
+            />
+            <h6 class="mb-1">Shri. Eknath Shinde</h6>
+            <p class="text-muted small">
+              Honorable Deputy Chief Minister<br />Maharashtra
+            </p>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/ajit%20pawar.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Shri. Ajit Pawar"
+            />
+            <h6 class="mb-1">Shri. Ajit Pawar</h6>
+            <p class="text-muted small">
+              Honorable Deputy Chief Minister<br />Maharashtra
+            </p>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/chandrakant%20patil.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Shri. Chandrakant Patil"
+            />
+            <h6 class="mb-1">Shri. Chandrakant Patil</h6>
+            <p class="text-muted small">
+              Honorable Minister,<br />Higher & Technical Education<br />Maharashtra
+            </p>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/Dr.%20venuGopal%20Reddy.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Shri. B Venugopal Reddy"
+            />
+            <h6 class="mb-1">Shri. B Venugopal Reddy, IAS</h6>
+            <p class="text-muted small">
+              Principal Secretary<br />Higher & Technical Education<br />Maharashtra
+            </p>
+          </div>
+
+          <div class="col-md-2 col-6 text-center mb-4">
+            <img
+              src="https://gcoeara.ac.in/images/mainpage/Dr%20vinod%20mohitkar.png"
+              class="rounded-circle mb-2"
+              width="100"
+              height="100"
+              alt="Dr. Vinod Mohitkar"
+            />
+            <h6 class="mb-1">Dr. Vinod Mohitkar</h6>
+            <p class="text-muted small">
+              Director, Technical Education<br />Maharashtra
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Contact Us</h5>
+            <p>
+              Government College of Engineering & Research,<br />
+              Avasari Khurd, Taluka - Ambegaon,<br />
+              District - Pune, 412405
+            </p>
+            <p><i class="fas fa-phone me-2"></i> Phone: +91-2134-123456</p>
+            <p>
+              <i class="fas fa-envelope me-2"></i> Email: info@gcoeara.ac.in
+            </p>
+
+            <div class="social-links mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5>Quick Links</h5>
+            <div class="row">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="about-us.php">About Institute</a></li>
+                  <li><a href="admission.php">Admissions</a></li>
+                  <li><a href="training-placement.php">Placements</a></li>
+                  <li><a href="notices.php">Notices</a></li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><a href="contact.php">Contact Us</a></li>
+                  <li>
+                    <a href="grievances-readdressal.php">Grievance Redressal</a>
+                  </li>
+                  <li><a href="rti.php">RTI</a></li>
+                  <li><a href="sitemap.php">Site Map</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5>Important Links</h5>
+            <div class="useful-links">
+              <a href="https://www.maharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-1.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="Government of Maharashtra"
+                />
+              </a>
+              <a href="http://www.dtemaharashtra.gov.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-2.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="DTE Maharashtra"
+                />
+              </a>
+              <a href="https://www.aicte-india.org/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-3.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="AICTE"
+                />
+              </a>
+              <a href="https://msbte.org.in/" target="_blank">
+                <img
+                  src="https://gcoeara.ac.in/images/usefull-logo-4.jpg"
+                  class="img-fluid me-2 mb-2"
+                  alt="MSBTE"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 bg-light" />
+
+        <div class="row">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="mb-0">
+              Copyright &copy; 2023 GCOEAR, Avasari Khurd. All Rights Reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item">
+                <a
+                  href="/pdf/Mandatory Disclosure Latest - 21 Apr 2025.pdf"
+                  target="_blank"
+                  >Mandatory Disclosure</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI OFFICER INFORMATION.pdf" target="_blank"
+                  >RTI Officers</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/RTI Information Part II.pdf" target="_blank"
+                  >RTI Information</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/pdf/Citizen Charter.pdf" target="_blank"
+                  >Citizen Charter</a
+                >
+              </li>
+              <li class="list-inline-item">
+                <a href="/quotation20.php">Quotations</a>
+              </li>
+            </ul>
+          </div>
+          <div class="container mb-1">
+  <div class="d-flex justify-content-center">
+    <div class="card shadow-sm">
+      <div class="p-2 text-center">
+        <h6 class="mb-2">Total Visitors</h6>
+        <div class="d-flex align-items-center justify-content-center">
+          <i class="fas fa-users me-2 text-primary"></i>
+          <span class="h4 mb-0" id="visitorCount">143,582</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    
+    </footer>
+
+    <!-- Go to Top Button -->
+    <a href="#" class="goToTop">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Google Translate -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+
+    <!-- Font Resize Script -->
+    <script>
+      (function ($) {
+        $.fn.fontResize = function (options) {
+          var self = this;
+
+          var changeFont = function (element, amount) {
+            var baseFontSize = parseInt(element.css("font-size"), 10);
+            var baseLineHeight = parseInt(element.css("line-height"), 10);
+            element.css("font-size", baseFontSize + amount + "px");
+            element.css("line-height", baseLineHeight + amount + "px");
+          };
+
+          options.increaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), 1);
+            });
+          });
+
+          options.decreaseBtn.on("click", function (e) {
+            e.preventDefault();
+            self.each(function (index, element) {
+              changeFont($(element), -1);
+            });
+          });
+        };
+      })(jQuery);
+
+      $(function () {
+        $("body,h1,h2,h3,h4,h5,h6,p,ul,ol,a,input,button").fontResize({
+          increaseBtn: $("#incfont"),
+          decreaseBtn: $("#decfont"),
+        });
+      });
+    </script>
+
+    <!-- Smooth Scroll and Go to Top -->
+    <script>
+      $(document).ready(function () {
+        // Smooth scrolling
+        $("a").on("click", function (event) {
+          if (this.hash !== "") {
+            event.preventDefault();
+            var hash = this.hash;
+            $("html, body").animate(
+              {
+                scrollTop: $(hash).offset().top,
+              },
+              800,
+              function () {
+                window.location.hash = hash;
+              }
+            );
+          }
+        });
+
+        // Show/hide go to top button
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 200) {
+            $(".goToTop").fadeIn();
+          } else {
+            $(".goToTop").fadeOut();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
